@@ -37,6 +37,21 @@ npx --yes github:dimasawp/agent-team install --target /path/to/your-project
 
 Re-run the same install command to update (idempotent). `--dry-run` to preview, `--force` to overwrite non-managed files, `--uninstall` to remove managed files (run state kept).
 
+### Test an install (from a local clone of this repo)
+```bash
+# preview (no changes)
+node /path/to/agent-team/install.mjs --target /path/to/your-project --dry-run
+# install
+node /path/to/agent-team/install.mjs --target /path/to/your-project
+# then in your project:
+#   tell the agent: "Read AGENT-TEAM.md and follow it."
+#   node .team/bin/team.mjs detect --write
+#   node .team/bin/team.mjs status
+# uninstall managed files (keeps .team/plan.md, tasks/, review/, archive/, project.json)
+node /path/to/agent-team/install.mjs --target /path/to/your-project --uninstall
+```
+(Windows PowerShell: use `node C:path	oagent-teaminstall.mjs --target C:path	oyour-project`.)
+
 ## Use
 1. Tell your agent: **"Read AGENT-TEAM.md and follow it."** (or paste its contents into your tool's instructions file, e.g. `AGENTS.md` / `CLAUDE.md`).
 2. Give it your goal. It triages SOLO vs TEAM, plans in `.team/`, delegates (sr/jr), verifies, reviews.
