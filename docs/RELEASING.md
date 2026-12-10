@@ -22,9 +22,9 @@
      node /path/to/repo/install.mjs --target /tmp/proj
      ```
      Also test: re-run (idempotent), `--force`, `--uninstall`.
-  2. Manual copy path (no installer): copy `core/bin`+`core/templates` -> `.team/`, copy `adapters/generic/AGENT-TEAM.md` -> project root. Must work.
-  3. CLI smoke (in dummy project): `node .team/bin/team.mjs version`, `detect --write`, `status`, `verify`, `guard` (pass/fail case).
-  4. Real-agent smoke: in OpenCode / Claude Code / another agent, ask it to "Read AGENT-TEAM.md and follow it" and run a small SOLO then a small TEAM flow. Confirm it uses `.team/` + `team` CLI.
+  2. Manual copy path (no installer): copy `core/bin`+`core/templates` -> `.agent-team/`, copy `adapters/generic/AGENT-TEAM.md` -> project root. Must work.
+  3. CLI smoke (in dummy project): `node .agent-team/bin/team.mjs version`, `detect --write`, `status`, `verify`, `guard` (pass/fail case). Confirm install also seeds `.agent-team/active.json`.
+  4. Real-agent smoke: in OpenCode / Claude Code / another agent, ask it to "Read AGENT-TEAM.md and follow it" and run a small N (Native) then a small T-S/T-M flow. Confirm it uses `.agent-team/` + `team` CLI and asks goal+mode (no guessing).
   5. Update path: change source -> re-run install -> managed files updated, user/run state untouched.
 - Optional: push to GitHub for backup, still NO tag.
 
@@ -40,7 +40,7 @@
 - Clone: `git clone https://github.com/dimasawp/agent-team.git ~/.agent-team && git -C ~/.agent-team checkout vX.Y.Z`
   then `node ~/.agent-team/install.mjs --target /path/to/project`.
 - npx: `npx --yes github:dimasawp/agent-team#vX.Y.Z install --target /path/to/project`.
-- Manual: copy `core/bin`+`core/templates` -> `.team/`, copy `adapters/generic/AGENT-TEAM.md`.
+- Manual: copy `core/bin`+`core/templates` -> `.agent-team/`, copy `adapters/generic/AGENT-TEAM.md`.
 - **Update = re-run the same install command** (idempotent). Clone users `git pull --tags && checkout vX.Y.Z` first. No auto-update; `team version/status` shows version + reinstall hint. Per-project update is re-run per target; this is the honest tradeoff (no registry/daemon).
 
 ## Hotfix

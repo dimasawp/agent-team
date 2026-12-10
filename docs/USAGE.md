@@ -1,0 +1,46 @@
+# Usage (detail)
+
+Short reference. Source of truth = `core/PROTOCOL.md` and `AGENT-TEAM.md`.
+
+## Install
+- See README. Install copies managed files into `.agent-team/` and `AGENT-TEAM.md`. Re-run to update (idempotent). Run state is never overwritten.
+- After install/update/new session: tell the agent `Read AGENT-TEAM.md and follow it.`
+
+## Modes
+- `N` (Native, default): agent works alone. Small/single-layer tasks.
+- `T-S` (Team single-model): team flow, all roles same model.
+- `T-M` (Team multi-model): team flow, primary/secondary models (chosen by user; assignment is host-specific).
+
+Agent asks goal + mode (and model for S/M). It must not guess.
+
+## Run state (`.agent-team/`)
+- `active.json` — active run pointer (`run, mode, status, models`). Read first.
+- `plans/YYYYMMDD-<slug>.<status>.md` — one file per run (plan + `## Result` + `## Revision N`). Status: `draft|active|paused|blocked|done|canceled`.
+- `tasks/T-xx.md` — brief + appended `## Result` (active run only).
+- `reviews/T-xx.review.md` — review (active run only; Team writes per task).
+- `project.json` (detect output) / `config.json` (local config; no secrets, env var names only).
+- `manifest.json` — managed-file manifest (installer).
+
+Only one run `active` at a time. New run: confirm, clear `tasks/`+`reviews/` (summary stays in plan), then set new `active.json`. Revision/follow-up: same run+mode, edit same plan file (no re-triage to N).
+
+## Commit policy (`config.json`)
+```json
+{ "git": { "commit": "ask" } }
+```
+- `ask` (default): ask user before committing.
+- `auto`: agent may commit (Conventional Commits). Never push.
+- `never`: do not commit.
+Never push. Never run destructive git unless user asked.
+
+## UI work
+- When work touches UI: plan must include `## UI/UX Spec` (flow, CRUD/aksi or explicit out-of-scope, states loading/empty/error/success, validation, layout+viewport/responsive, basic a11y, visual verification criteria).
+- Mockup/prototype only when user requests (text wireframe or static HTML/CSS ok). Record mockup path in plan; implementation must follow spec/mockup.
+
+## Images / documents
+- View images via `node .agent-team/bin/team.mjs see <path> --q "<criterion>"` (path anywhere). Do not attach images. Needs vision model + API key env (see `config.json` `vision`).
+- PDF/Word/Excel: `see` not supported; export to image or read as text.
+
+## Migration from old `.team/`
+1. Re-run install (creates `.agent-team/` managed files + seeds `active.json`).
+2. Ask agent: `Read AGENT-TEAM.md and follow it.` and migrate old `.team/` content into `.agent-team/` (plan -> `plans/YYYYMMDD-<slug>.<status>.md`, tasks -> `tasks/T-xx.md` with `## Result`, set `active.json`).
+3. Remove old `.team/` manually when satisfied.

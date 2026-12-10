@@ -96,6 +96,16 @@ function install(target) {
     log(`  unchanged  ${activeP}`);
   }
 
+  // seed config.json (state only; never overwrite, never uninstall)
+  const configP = path.join(teamHome, 'config.json');
+  if (!fs.existsSync(configP)) {
+    const seedCfg = { schema_version: 1, git: { commit: 'ask' } };
+    if (!dry) { fs.mkdirSync(teamHome, { recursive: true }); fs.writeFileSync(configP, JSON.stringify(seedCfg, null, 2) + '\n'); }
+    log(`  created    ${configP}`);
+  } else {
+    log(`  unchanged  ${configP}`);
+  }
+
   // gitignore hint (non-destructive): only suggest
   const gi = path.join(target, '.gitignore');
   if (fs.existsSync(gi)) {

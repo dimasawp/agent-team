@@ -70,7 +70,7 @@ node /path/to/agent-team/install.mjs --target /path/to/your-project --uninstall
 ## Run state (`.agent-team/`)
 - `active.json` — pointer to the active run (`run`, `mode`, `status`, `models`).
 - `plans/YYYYMMDD-<slug>.<status>.md` — one file per run (plan + result). Status: `draft|active|paused|blocked|done|canceled`.
-- `tasks/T-xx.md` — task brief + result (active run only). `reviews/T-xx.review.md`.
+- `tasks/T-xx.md` — task brief + result (active run only). `reviews/T-xx.review.md` (Team: written per task).
 - `project.json` / `config.json` — project config (config holds no secrets, env var names only).
 - Revisions update the SAME plan file (`## Revision N`). A follow-up continues the same run/mode (no re-triage to N). If a primary model hits quota, the agent asks you how to proceed (no silent switch).
 
@@ -92,7 +92,10 @@ docs/        notes (e.g. RELEASING.md)
 Change roles/protocol in `core/` only, then regenerate `AGENT-TEAM.md` (`node scripts/gen-generic.mjs`).
 
 ## Notes
-- `.agent-team/` is run state (gitignore it in your project).
+- `.agent-team/` is run state (gitignore it in your project). `.agent-team/config.json` holds local settings (no secrets), e.g. `git.commit`: `ask|auto|never` (default `ask`). Agent never pushes.
+- UI work: plan includes `## UI/UX Spec` checklist (flow, CRUD/out-of-scope, states, validation, viewport/a11y, visual criteria). Visual mockup/prototype only when you request it (text wireframe or static HTML/CSS is fine).
+- Images: use `node .agent-team/bin/team.mjs see <path> --q "<criterion>"` (path can be anywhere; needs vision model + env key configured) — don't attach images. PDF/Word/Excel not supported by `see` (export to image or read as text).
+- More: `docs/USAGE.md`, `docs/RELEASING.md`, `docs/DECISIONS.md`, `docs/BACKLOG.md`, `CHANGELOG.md`.
 - No slash commands (`/team /solo /resume`) in generic to avoid clashing with host tools.
 - Generic = works everywhere. Host-specific native adapters (optional, later) may add UX but are not required.
 - License: MIT.

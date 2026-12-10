@@ -17,7 +17,7 @@ allowed_files:
 # Interface contract
 
 # Done when
-<!-- verifiable; map to AC-x -->
+<!-- verifiable; map to AC-x. Include UI/CRUD completeness + visual criteria when UI. -->
 
 # Verify
 <!-- exact commands -->

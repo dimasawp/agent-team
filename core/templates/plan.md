@@ -18,6 +18,16 @@ max_revisions: 2
 # Interface contract
 <!-- only when tasks touch different layers -->
 
+# UI/UX Spec
+<!-- REQUIRED when work touches UI. Delete this section only for non-UI work.
+- [ ] Flow/screens & main actions
+- [ ] CRUD/actions completeness (or explicit out-of-scope)
+- [ ] States: loading / empty / error / success + validation
+- [ ] Layout + target viewport/responsive
+- [ ] Basic a11y (labels, focus, contrast/tap size)
+- [ ] Visual verification criteria (can be checked via screenshot / `team see`)
+- Mockup (ONLY if user requested): path(s) + notes. Implementation must follow spec/mockup. -->
+
 # UI criteria
 <!-- optional; verifiable statements with a viewport -->
 
