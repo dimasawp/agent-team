@@ -12,4 +12,5 @@ npm-debug.log*
 .env.*
 
 # agent-team run state (when testing install inside this repo)
+.agent-team/
 .team/

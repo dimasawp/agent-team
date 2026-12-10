@@ -1,6 +1,6 @@
 ---
 id: T-01
-status: todo             # todo | running | blocked | done | verified | pass | revise | merged
+status: todo             # todo | running | blocked | done
 tier: jr                 # sr | jr
 scope: backend           # backend | frontend | fullstack | infra | test | docs
 owner: engineer-jr
@@ -23,3 +23,6 @@ allowed_files:
 <!-- exact commands -->
 
 # Constraints
+
+## Result
+<!-- engineer appends (<=15 lines): status (done|blocked), commit, changed files, verification, issues/ONE question if blocked -->

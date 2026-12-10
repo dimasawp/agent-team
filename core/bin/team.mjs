@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Agent Team CLI. Zero dependencies, Node >= 18.
-// Commands: status | detect | verify | guard | see | shot | archive | help
+// Commands: status | detect | verify | guard | see | shot | version | help
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 
 const cwd = process.cwd();
-const TEAM_DIR = path.join(cwd, '.team');
+const TEAM_DIR = path.join(cwd, '.agent-team');
 const VERSION = '0.1.0-dev';
 const argv = process.argv.slice(2);
 const cmd = argv[0];
@@ -15,7 +15,7 @@ const cmd = argv[0];
 function cmdVersion() {
   console.log(`agent-team v${VERSION} (generic)`);
   console.log('source: https://github.com/dimasawp/agent-team');
-  console.log('update: re-run your install command (see .team/manifest.json -> reinstall), or: npx github:dimasawp/agent-team#<version> install --target .');
+  console.log('update: re-run your install command (see .agent-team/manifest.json -> reinstall), or: npx github:dimasawp/agent-team#<version> install --target .');
 }
 
 const die = (msg, code = 1) => { console.error(msg); process.exit(code); };
@@ -72,24 +72,51 @@ function globToRegex(g) {
 }
 
 // ---------- status ----------
+function findPlanFile(active) {
+  const pdir = path.join(TEAM_DIR, 'plans');
+  if (active && active.run && active.status) {
+    const p = path.join(pdir, `${active.run}.${active.status}.md`);
+    if (exists(p)) return p;
+  }
+  if (active && active.run && exists(pdir)) {
+    const hit = fs.readdirSync(pdir).find((f) => f.startsWith(active.run + '.') && f.endsWith('.md'));
+    if (hit) return path.join(pdir, hit);
+  }
+  const legacyNew = path.join(TEAM_DIR, 'plan.md');
+  if (exists(legacyNew)) return legacyNew;
+  const legacyOld = path.join(cwd, '.team', 'plan.md');
+  if (exists(legacyOld)) return legacyOld;
+  return null;
+}
 function cmdStatus() {
-  const planP = path.join(TEAM_DIR, 'plan.md');
-  if (!exists(planP)) { console.log('No active run (.team/plan.md not found).'); return; }
+  const activeP = path.join(TEAM_DIR, 'active.json');
+  const active = readJSON(activeP, null);
+  const planP = findPlanFile(active);
+  if (!planP) { console.log('No active run (.agent-team/active.json or plan not found).'); return; }
   const fm = parseFrontMatter(read(planP));
-  console.log(`run=${fm.run || '?'} status=${fm.status || '?'} mode=${fm.mode || '?'}`);
+  const run = (active && active.run) || fm.run || path.basename(planP);
+  const status = (active && active.status) || fm.status || '?';
+  const mode = (active && active.mode) || fm.mode || '?';
+  console.log(`run=${run} status=${status} mode=${mode}`);
+  console.log(`plan=${path.relative(cwd, planP).replace(/\\/g, '/')}`);
+  if (active && active.models) {
+    const m = active.models;
+    if (m.primary || m.secondary) console.log(`models: primary=${m.primary || '-'} secondary=${m.secondary || '-'}`);
+  }
   const tdir = path.join(TEAM_DIR, 'tasks');
   if (exists(tdir)) {
     for (const f of fs.readdirSync(tdir).filter((x) => /^T-[\w-]+\.md$/.test(x)).sort()) {
-      const t = parseFrontMatter(read(path.join(tdir, f)));
+      const text = read(path.join(tdir, f));
+      const t = parseFrontMatter(text);
       const id = f.replace(/\.md$/, '');
-      const hasResult = exists(path.join(tdir, `${id}.result.md`));
-      const hasReview = exists(path.join(TEAM_DIR, 'review', `${id}.md`));
+      const hasResult = t.status === 'done' || t.status === 'blocked' || /(^|\n)##\s+Result\b/i.test(text);
+      const hasReview = exists(path.join(TEAM_DIR, 'reviews', `${id}.review.md`)) || exists(path.join(TEAM_DIR, 'review', `${id}.md`));
       console.log(`${id}: status=${t.status || '?'} tier=${t.tier || '?'} owner=${t.owner || '?'} result=${hasResult ? 'yes' : 'no'} review=${hasReview ? 'yes' : 'no'}`);
     }
   }
   const b = sh('git branch --show-current');
-  const s = sh('git status --short');
-  if (b.status === 0) console.log(`branch=${b.stdout.trim()} uncommitted_files=${s.stdout.split(/\r?\n/).filter(Boolean).length}`);
+  const st = sh('git status --short');
+  if (b.status === 0) console.log(`branch=${b.stdout.trim()} uncommitted_files=${st.stdout.split(/\r?\n/).filter(Boolean).length}`);
 }
 
 // ---------- detect ----------
@@ -168,8 +195,8 @@ function cmdDetect() {
   if (exists(p) && !has('--force')) { console.log('project.json already exists (use --force to overwrite).'); return; }
   fs.mkdirSync(TEAM_DIR, { recursive: true });
   fs.writeFileSync(p, JSON.stringify(proj, null, 2) + '\n');
-  console.log(`Wrote .team/project.json (stack: ${proj.stack.join(', ') || 'unknown'}; checks: ${Object.keys(proj.commands).join(', ') || 'none'}). Edit it if the commands are wrong.`);
-  if (!Object.keys(proj.commands).length) console.log('No automatic checks detected: add your own build/test commands under "commands" in .team/project.json (examples in README), otherwise `verify` is skipped.');
+  console.log(`Wrote .agent-team/project.json (stack: ${proj.stack.join(', ') || 'unknown'}; checks: ${Object.keys(proj.commands).join(', ') || 'none'}). Edit it if the commands are wrong.`);
+  if (!Object.keys(proj.commands).length) console.log('No automatic checks detected: add your own build/test commands under "commands" in .agent-team/project.json (examples in README), otherwise `verify` is skipped.');
 }
 
 // ---------- verify (tier 0, zero LLM tokens) ----------
@@ -179,7 +206,7 @@ function cmdVerify() {
   const wanted = argv.slice(1).filter((a) => !a.startsWith('-'));
   const order = wanted.length ? wanted : ['lint', 'typecheck', 'test'];
   const run = order.filter((k) => cmds[k]);
-  if (!run.length) { console.log('VERIFY: SKIPPED (no commands in .team/project.json; run: detect --write)'); return; }
+  if (!run.length) { console.log('VERIFY: SKIPPED (no commands in .agent-team/project.json; run: detect --write)'); return; }
   let failed = false;
   for (const k of run) {
     const t0 = Date.now();
@@ -301,36 +328,18 @@ async function cmdShot() {
   } finally { await browser.close(); }
 }
 
-// ---------- archive ----------
-function cmdArchive() {
-  const planP = path.join(TEAM_DIR, 'plan.md');
-  if (!exists(planP)) die('archive: no active run.');
-  const fm = parseFrontMatter(read(planP));
-  const run = (fm.run || new Date().toISOString().replace(/[:.]/g, '-')).replace(/[^\w.-]/g, '_');
-  const dest = path.join(TEAM_DIR, 'archive', run);
-  fs.mkdirSync(dest, { recursive: true });
-  for (const item of ['plan.md', 'result.md', 'tasks', 'review', 'shots']) {
-    const src = path.join(TEAM_DIR, item);
-    if (!exists(src)) continue;
-    fs.cpSync(src, path.join(dest, item), { recursive: true });
-    fs.rmSync(src, { recursive: true, force: true });
-  }
-  console.log(`Archived run to .team/archive/${run}`);
-}
-
 function help() {
-  console.log(`agent-team CLI
-  status                       summary of the active run (for /resume)
-  detect [--write] [--force]   detect stack and checks -> .team/project.json
+  console.log(`agent-team CLI (v${VERSION})
+  status                       active run summary (reads .agent-team/active.json)
+  detect [--write] [--force]   detect stack/checks -> .agent-team/project.json
   verify [lint typecheck test] run checks from project.json (tier 0, no LLM)
-  guard <brief.md> [--base r]  changed files must be inside allowed_files
+  guard <task.md> [--base r]   changed files must be inside allowed_files
   see <img> --q "..."          vision model describes an image as text
-  shot <url>                   screenshots + overflow/console checks (needs playwright)
-  archive                      move the finished run to .team/archive/<run>
+  shot <url>                   screenshot + overflow/console checks (needs playwright)
   version                      show version and update hint`);
 }
 
-const table = { status: cmdStatus, detect: cmdDetect, verify: cmdVerify, guard: cmdGuard, see: cmdSee, shot: cmdShot, archive: cmdArchive, version: cmdVersion, help, undefined: help };
+const table = { status: cmdStatus, detect: cmdDetect, verify: cmdVerify, guard: cmdGuard, see: cmdSee, shot: cmdShot, version: cmdVersion, help, undefined: help };
 const fn = table[cmd];
 if (!fn) { help(); process.exit(1); }
 await fn();

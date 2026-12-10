@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Agent Team installer (generic-only). Zero dependencies, Node >= 18.
-// Copies core/ -> <project>/.team/ and adapters/generic/AGENT-TEAM.md -> <project>/.
+// Copies core/ -> <project>/.agent-team/ and adapters/generic/AGENT-TEAM.md -> <project>/.
 //   node install.mjs [--target DIR] [--dry-run] [--force] [--uninstall]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,16 +31,16 @@ function usage() {
   log(`Agent Team installer v${VERSION} (generic-only)
   node install.mjs [--target DIR] [--dry-run] [--force] [--uninstall]
 
-Copies core/ -> <target>/.team/{bin,templates,roles,PROTOCOL.md}
+Copies core/ -> <target>/.agent-team/{bin,templates,roles,PROTOCOL.md}
 and    adapters/generic/AGENT-TEAM.md -> <target>/AGENT-TEAM.md
 
 Options:
   --target DIR   project directory (default: cwd)
   --dry-run      show what would change
   --force        overwrite files not managed by agent-team
-  --uninstall    remove managed files (keeps .team/ run state)
+  --uninstall    remove managed files (keeps .agent-team/ run state)
 
-Manual install (no installer): copy core/bin+core/templates -> .team/, copy adapters/generic/AGENT-TEAM.md -> project root.`);
+Manual install (no installer): copy core/bin+core/templates -> .agent-team/, copy adapters/generic/AGENT-TEAM.md -> project root.`);
 }
 
 function put(dest, content, { managedCheck, force }, written) {
@@ -58,14 +58,14 @@ function put(dest, content, { managedCheck, force }, written) {
 function readSrc(rel) { return fs.readFileSync(path.join(HERE, rel), 'utf8'); }
 
 function install(target) {
-  const teamHome = path.join(target, '.team');
+  const teamHome = path.join(target, '.agent-team');
   const written = [];
   const opts = { managedCheck: true, force: !!args.force };
   const unmanaged = { managedCheck: false, force: !!args.force };
   log(`Installing Agent Team v${VERSION} (generic-only${dry ? ', dry-run' : ''})`);
   log(`  target: ${target}`);
 
-  // core -> .team/
+  // core -> .agent-team/
   put(path.join(teamHome, 'bin', 'team.mjs'), readSrc('core/bin/team.mjs'), unmanaged, written);
   for (const t of ['plan.md', 'task.md', 'result.md']) {
     put(path.join(teamHome, 'templates', t), readSrc(`core/templates/${t}`), unmanaged, written);
@@ -86,22 +86,32 @@ function install(target) {
     reinstall: `node ${fwd(path.join(HERE, 'install.mjs'))} --target ${fwd(target)}` };
   if (!dry) { fs.mkdirSync(teamHome, { recursive: true }); fs.writeFileSync(mp, JSON.stringify(manifest, null, 2) + '\n'); }
 
+  // seed active.json (state only; never overwrite, never uninstall)
+  const activeP = path.join(teamHome, 'active.json');
+  if (!fs.existsSync(activeP)) {
+    const seed = { schema_version: 1, run: null, mode: null, status: null, models: { primary: '', secondary: '' }, created_at: null, updated_at: null };
+    if (!dry) { fs.mkdirSync(teamHome, { recursive: true }); fs.writeFileSync(activeP, JSON.stringify(seed, null, 2) + '\n'); }
+    log(`  created    ${activeP}`);
+  } else {
+    log(`  unchanged  ${activeP}`);
+  }
+
   // gitignore hint (non-destructive): only suggest
   const gi = path.join(target, '.gitignore');
   if (fs.existsSync(gi)) {
     const cur = fs.readFileSync(gi, 'utf8');
-    if (!cur.includes('.team/')) log('  hint: add ".team/" to .gitignore (run state) — not modified automatically.');
+    if (!cur.includes('.agent-team/')) log('  hint: add ".agent-team/" to .gitignore (run state) — not modified automatically.');
   }
 
   log('\nDone. Next:');
   log('  1. Tell your coding agent: "Read AGENT-TEAM.md and follow it."');
-  log('  2. (Optional) Run: node .team/bin/team.mjs detect --write');
-  log('  3. Talk to the agent about your goal. State lives in .team/.');
+  log('  2. (Optional) Run: node .agent-team/bin/team.mjs detect --write');
+  log('  3. Talk to the agent about your goal. State lives in .agent-team/.  After session/update: ask agent to "Read AGENT-TEAM.md and follow it."');
   log(`\nUpdate/reinstall (same command): node ${fwd(path.join(HERE, 'install.mjs'))} --target ${fwd(target)}`);
 }
 
 function uninstall(target) {
-  const teamHome = path.join(target, '.team');
+const teamHome = path.join(target, '.agent-team');
   const mp = path.join(teamHome, 'manifest.json');
   const guide = path.join(target, 'AGENT-TEAM.md');
   let removed = 0;
@@ -117,13 +127,13 @@ function uninstall(target) {
       if (MANAGED_RE.test(cur)) { if (!dry) fs.rmSync(guide); log(`  removed    ${guide}`); removed++; }
       else log(`  SKIPPED    ${guide} (not managed)`);
     }
-    log('  (no manifest) .team/ left in place; remove it manually if you want.');
+    log('  (no manifest) .agent-team/ left in place; remove it manually if you want.');
   }
-  // clean empty dirs under .team (never touch plan/tasks/review/archive/result/project.json)
+  // clean empty dirs under .agent-team (never touch run state: plans/tasks/reviews/project.json/config.json/active.json)
   for (const d of [path.join(teamHome,'bin'), path.join(teamHome,'templates'), path.join(teamHome,'roles'), teamHome]) {
     try { if (!dry) fs.rmdirSync(d); } catch { /* not empty: keep */ }
   }
-  log(removed ? 'Uninstalled managed files. Run state (.team/plan.md, tasks/, review/, archive/, project.json) left untouched.' : 'Nothing to uninstall.');
+  log(removed ? 'Uninstalled managed files. Run state (plans/tasks/reviews/project.json/config/active) left untouched.' : 'Nothing to uninstall.');
 }
 
 function main() {

@@ -5,19 +5,24 @@ Agent-agnostic "agent team" workflow: a small protocol + a zero-dependency CLI t
 **Source of truth:** `core/` (roles + protocol + CLI + templates). `adapters/generic/AGENT-TEAM.md` is generated from core — do not hand-edit it.
 
 ## What's inside
-- `core/bin/team.mjs` — CLI (Node >= 18, no deps): `detect|verify|guard|status|see|shot|archive|version`
-- `core/PROTOCOL.md` + `core/roles/*.md` — the workflow & role definitions (single source)
-- `core/templates/` — plan/task/result templates
+- `core/bin/team.mjs` — CLI (Node >= 18, no deps): `detect|verify|guard|status|see|shot|version`
+- `core/PROTOCOL.md` + `core/roles/*.md` — workflow & role definitions (single source)
+- `core/templates/` — plan/task templates
 - `adapters/generic/AGENT-TEAM.md` — one drop-in instruction file for any agent (generated)
 - `install.mjs` — optional copier (install = copy, re-run = update)
+
+## Modes
+- **N (Native, default):** agent works alone on small/single-layer tasks.
+- **T-S (Team-S, single-model):** team flow (plan/brief/delegate/verify/review), all roles same model.
+- **T-M (Team-M, multi-model):** same team flow, roles may use different models (primary/secondary) as chosen by the user.
 
 ## Install (pick one)
 
 ### 1) Manual (no installer, most transparent)
 ```bash
-mkdir -p .team/bin .team/templates
-cp -r /path/to/agent-team/core/bin/* .team/bin/
-cp -r /path/to/agent-team/core/templates/* .team/templates/
+mkdir -p .agent-team/bin .agent-team/templates
+cp -r /path/to/agent-team/core/bin/* .agent-team/bin/
+cp -r /path/to/agent-team/core/templates/* .agent-team/templates/
 cp /path/to/agent-team/adapters/generic/AGENT-TEAM.md ./AGENT-TEAM.md
 ```
 Then tell your agent: `Read AGENT-TEAM.md and follow it.`
@@ -45,41 +50,49 @@ node /path/to/agent-team/install.mjs --target /path/to/your-project --dry-run
 node /path/to/agent-team/install.mjs --target /path/to/your-project
 # then in your project:
 #   tell the agent: "Read AGENT-TEAM.md and follow it."
-#   node .team/bin/team.mjs detect --write
-#   node .team/bin/team.mjs status
-# uninstall managed files (keeps .team/plan.md, tasks/, review/, archive/, project.json)
+#   node .agent-team/bin/team.mjs detect --write
+#   node .agent-team/bin/team.mjs status
+# uninstall managed files (keeps plans/tasks/reviews/project.json/config/active)
 node /path/to/agent-team/install.mjs --target /path/to/your-project --uninstall
 ```
-(Windows PowerShell: use `node C:path	oagent-teaminstall.mjs --target C:path	oyour-project`.)
+(Windows PowerShell: use `node C:\path\to\agent-team\install.mjs --target C:\path\to\your-project`.)
 
 ## Use
-1. Tell your agent: **"Read AGENT-TEAM.md and follow it."** (or paste its contents into your tool's instructions file, e.g. `AGENTS.md` / `CLAUDE.md`).
-2. Give it your goal. It triages SOLO vs TEAM, plans in `.team/`, delegates (sr/jr), verifies, reviews.
+1. Tell your agent: **"Read AGENT-TEAM.md and follow it."** (or paste its contents into your tool's instructions file, e.g. `AGENTS.md` / `CLAUDE.md`). Do this on a new session and after an update.
+2. The agent will ask your goal and which mode (**N default / T-S / T-M**) — it will not guess what to build. Answer the goal; if S/M tell it which model(s) to use.
 3. Useful CLI:
-   - `node .team/bin/team.mjs detect --write` — detect stack -> `.team/project.json` (review/edit)
-   - `node .team/bin/team.mjs verify` — run lint/typecheck/test from project.json
-   - `node .team/bin/team.mjs guard .team/tasks/T-xx.md` — enforce allowed_files
-   - `node .team/bin/team.mjs status` — resume a run
-   - `node .team/bin/team.mjs version` — show version
+   - `node .agent-team/bin/team.mjs detect --write` — detect stack -> `.agent-team/project.json` (review/edit)
+   - `node .agent-team/bin/team.mjs verify` — run lint/typecheck/test from project.json
+   - `node .agent-team/bin/team.mjs guard .agent-team/tasks/T-xx.md` — enforce allowed_files
+   - `node .agent-team/bin/team.mjs status` — show active run (reads `active.json`)
+   - `node .agent-team/bin/team.mjs version` — show version
+
+## Run state (`.agent-team/`)
+- `active.json` — pointer to the active run (`run`, `mode`, `status`, `models`).
+- `plans/YYYYMMDD-<slug>.<status>.md` — one file per run (plan + result). Status: `draft|active|paused|blocked|done|canceled`.
+- `tasks/T-xx.md` — task brief + result (active run only). `reviews/T-xx.review.md`.
+- `project.json` / `config.json` — project config (config holds no secrets, env var names only).
+- Revisions update the SAME plan file (`## Revision N`). A follow-up continues the same run/mode (no re-triage to N). If a primary model hits quota, the agent asks you how to proceed (no silent switch).
 
 ## How to update
 - **Source (clone):** `git -C ~/.agent-team pull` then re-run install.
 - **npx:** re-run with the desired `#vX.Y.Z` (or latest).
 - **Manual:** re-copy `core/bin`, `core/templates`, and `AGENT-TEAM.md`.
-- `install` re-run is safe (idempotent; managed files updated, your run state untouched). `team version`/`status` can remind you; no auto-update.
+- `install` re-run is safe (idempotent; managed files updated, your run state untouched). After update, start a new session and ask the agent to "Read AGENT-TEAM.md and follow it." again.
 
 ## Repo layout
 ```
 core/        bin/ templates/ PROTOCOL.md roles/   <- SINGLE source of truth
 adapters/
   generic/   AGENT-TEAM.md                         <- generated from core
+scripts/     gen-generic.mjs                       <- regenerates AGENT-TEAM.md
 archive/     agent-team-kit/ (frozen reference)
 docs/        notes (e.g. RELEASING.md)
 ```
-Change roles/protocol in `core/` only, then regenerate `AGENT-TEAM.md`.
+Change roles/protocol in `core/` only, then regenerate `AGENT-TEAM.md` (`node scripts/gen-generic.mjs`).
 
 ## Notes
-- `.team/` is run state (gitignore it in your project). `.team/config.json` holds no secrets (env var names only).
+- `.agent-team/` is run state (gitignore it in your project).
 - No slash commands (`/team /solo /resume`) in generic to avoid clashing with host tools.
-- Generic = works everywhere. Host-specific native adapters (optional, later) may add UX (picker/permissions/model-per-role) but are not required.
+- Generic = works everywhere. Host-specific native adapters (optional, later) may add UX but are not required.
 - License: MIT.
