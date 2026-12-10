@@ -21,9 +21,9 @@ Catatan diskusi/keputusan penting. Ringkas.
   - Trigger tambah role: masalah nyata+berulang, ada artifact+gate jelas, manfaat > overhead.
   - N/T-S: lead/engineer pakai "topi" + checklist/gate (tanpa file role baru). T-M: pertimbangkan role/model terpisah hanya bila beban nyata.
   - Jangan buat banyak role "dormant" sekaligus (YAGNI, risiko desync/sumber ganda). Aktifkan per trigger.
-- **Trigger kandidat (contoh):** `designer-uiux` bila proyek UI-berat / mockup diminta sangat sering / kualitas UI tetap miss walau A jalan / butuh fokus visual di T-M. `architect` bila sistem kompleks butuh ADR. `security-auditor` bila auth/payment/PII/perimeter sensitif.
+- **Trigger kandidat (contoh):** `uiux-designer` bila proyek UI-berat / mockup diminta sangat sering / kualitas UI tetap miss walau A jalan / butuh fokus visual di T-M. `architect` bila sistem kompleks butuh ADR. `security-auditor` bila auth/payment/PII/perimeter sensitif.
 
 ### Status implementasi
-- **v0.1 (fokus sekarang):** implement Opsi A saja — UI/UX spec checklist wajib saat UI disentuh (semua mode), mockup hanya on-request, review file per task wajib, aturan gambar pakai `team see`. Belum tambah role baru.
-- **Versi berikutnya:** tambah 3 role `designer-uiux`, `architect`, `security-auditor` (+ gate/artifact masing-masing). Syarat ketat: aktif hanya saat trigger terpenuhi DAN ada permintaan/persetujuan lead dan/atau user; N/T-S = lead/engineer pakai "topi"+checklist (tanpa role terpisah), T-M = role/model terpisah hanya bila beban nyata. Jangan default, jangan dorman massal.
+- **v0.1:** Opsi A — UI/UX spec checklist wajib saat UI disentuh (semua mode), mockup hanya on-request, review file per task wajib, aturan gambar pakai `team see`.
+- **v0.1.1-dev (dev):** tambah 3 role on-demand `uiux-designer`, `architect`, `security-auditor` (+ gate/artifact). Syarat ketat: aktif hanya saat trigger terpenuhi DAN ada permintaan/persetujuan lead dan/atau user; N/T-S = lead/engineer pakai "topi"+checklist (tanpa role terpisah), T-M = role/model terpisah hanya bila beban nyata. Bukan default.
 - File mockup contoh dihapus; tidak di-commit.

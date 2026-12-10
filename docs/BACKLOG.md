@@ -12,10 +12,10 @@ Catatan ide pengembangan berikutnya. Bukan scope v0.1.0 ini.
 - Arah bertahap: (a) spec UI/UX + wireframe teks (sekarang) -> (b) prototype HTML/CSS -> (c) adapter/CLI/MCP ke tool desain eksternal.
 - Core pegang kontrak/artifact; implementasi lewat adapter.
 
-## 3) Role tambahan (berikutnya, bukan v0.1)
-- Kandidat (ada bukti nyata, lihat DECISIONS): `designer-uiux`, `architect`, `security-auditor`. (perf/qa/dll = nanti, tunggu bukti.)
-- Syarat ketat aktivasi: masalah nyata+berulang, trigger terpenuhi, artifact+gate jelas, manfaat > overhead, DAN permintaan/persetujuan lead dan/atau user.
-- N/T-S: lead/engineer pakai "topi"+checklist (tanpa role terpisah). T-M: role/model terpisah hanya bila beban nyata. Bukan default, bukan dorman massal.
+## 3) Role tambahan
+- Sudah ada (on-demand, strict): `uiux-designer`, `architect`, `security-auditor` (lihat DECISIONS + `core/roles/`). Tetap bukan default; aktif hanya saat trigger + lead/user setuju.
+- Kandidat berikutnya (tunggu bukti): perf/qa/dll.
+- Pola tetap: trigger + artifact+gate + manfaat>overhead. N/T-S = topi/checklist; T-M = terpisah hanya bila beban nyata.
 
 ## Catatan terkait (keputusan saat ini)
 - UI/UX spec (checklist) wajib saat pekerjaan menyentuh UI, di semua mode (N/T-S/T-M).

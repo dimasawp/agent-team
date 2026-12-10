@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1-dev (unreleased)
+
+### Added
+- On-demand roles (strict, lead/user-approved, not default): `uiux-designer`, `architect`, `security-auditor` with triggers + artifacts/gates. N/T-S = hat/checklist; T-M = separate role/model only when load/focus is real.
+
 ## 0.1.0 - 2026-12-10
 
 Initial generic-only agent-team release.

@@ -36,6 +36,11 @@ Never push. Never run destructive git unless user asked.
 - When work touches UI: plan must include `## UI/UX Spec` (flow, CRUD/aksi or explicit out-of-scope, states loading/empty/error/success, validation, layout+viewport/responsive, basic a11y, visual verification criteria).
 - Mockup/prototype only when user requests (text wireframe or static HTML/CSS ok). Record mockup path in plan; implementation must follow spec/mockup.
 
+## On-demand roles (strict)
+- `uiux-designer`, `architect`, `security-auditor` — NOT default. Use only when trigger is real AND lead/user approves.
+- N/T-S: lead/engineer wears the hat. T-M: separate role/model only when load/focus is real.
+- Artifacts/gates: UI spec+mockup fidelity; design/ADR+migration+rollback; security review (`pass|revise|risk-accepted`).
+
 ## Images / documents
 - View images via `node .agent-team/bin/team.mjs see <path> --q "<criterion>"` (path anywhere). Do not attach images. Needs vision model + API key env (see `config.json` `vision`).
 - PDF/Word/Excel: `see` not supported; export to image or read as text.

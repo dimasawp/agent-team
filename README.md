@@ -1,4 +1,4 @@
-# Agent Team (generic-only, v0.1.0)
+# Agent Team (generic-only, v0.1.1-dev)
 
 Agent-agnostic "agent team" workflow: a small protocol + a zero-dependency CLI that any coding agent can follow (OpenCode, Claude Code, Codex, Cursor, Windsurf, Aider, etc.). No host-specific wiring, no slash commands.
 
@@ -90,6 +90,11 @@ archive/     agent-team-kit/ (frozen reference)
 docs/        notes (e.g. RELEASING.md)
 ```
 Change roles/protocol in `core/` only, then regenerate `AGENT-TEAM.md` (`node scripts/gen-generic.mjs`).
+
+## On-demand roles (strict, lead/user-approved)
+- `uiux-designer`, `architect`, `security-auditor` live in `core/roles/` but are **not default**. Use only when trigger is real AND lead/user approves.
+- N/T-S: lead/engineer wears the hat (checklist). T-M: may be a separate role/model only when load/focus is real.
+- Triggers: UI-heavy/fidelity miss/mockup requested -> uiux-designer. New design/large refactor/stack migration/cross-module change -> architect. Public/auth/payment/PII/upload/secrets/pre-release/incident -> security-auditor.
 
 ## Notes
 - `.agent-team/` is run state (gitignore it in your project). `.agent-team/config.json` holds local settings (no secrets), e.g. `git.commit`: `ask|auto|never` (default `ask`). Agent never pushes.

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8').trimEnd();
 const proto = read('core/PROTOCOL.md');
-const roles = ['lead', 'engineer-sr', 'engineer-jr', 'reviewer']
+const roles = ['lead', 'engineer-sr', 'engineer-jr', 'reviewer', 'uiux-designer', 'architect', 'security-auditor']
   .map((n) => read(`core/roles/${n}.md`)).join('\n\n---\n\n');
 
 const out = `<!-- GENERATED from core/PROTOCOL.md + core/roles/*.md. Edit core/, then regenerate. -->

@@ -56,10 +56,18 @@ Blocked jr: answer its question or re-brief. Never let it guess.
 - To see an image: `node .agent-team/bin/team.mjs see <path> --q "<criterion>"` (don't attach images). UI criteria = verifiable statements with a viewport.
 - Lost? `node .agent-team/bin/team.mjs status`.
 
+## On-demand roles (use only with trigger + lead/user approval)
+Core gate (A) always applies; roles do NOT replace it. **N/T-S:** lead/engineer wears the hat (no separate assignee). **T-M:** may assign as a separate role/model only when load/focus is real. Do not add/use roles by default.
+
+- **uiux-designer** (`core/roles/uiux-designer.md`) — trigger: UI-heavy/many screens, fidelity keeps missing, or user requests mockup. Artifact: `## UI/UX Spec` (+ mockup only on request). Gate: review checks spec/mockup fidelity.
+- **architect** (`core/roles/architect.md`) — trigger: new system design, large refactor, stack migration, cross-module/data change. Artifact: design/ADR + migration/rollback + task slicing. Gate: review vs design/AC.
+- **security-auditor** (`core/roles/security-auditor.md`) — trigger: public/auth/payment/PII/upload/secrets/infra, pre-release, or incident. Artifact: `.agent-team/reviews/<id>.security.md` (or plan security note). Gate: pass/revise/risk-accepted before release.
+
 ## Roles (summary)
 - **lead**: only one talking to user. Triages, plans, delegates, verifies, integrates. Edits code only in N (Native). Asks user for mode/model/goal; never guesses.
 - **engineer-sr**: one multi-file task; small local design decisions allowed (record max 3 lines); stops on contract/allowed_files breach.
 - **engineer-jr**: one small fully-specified task; NO guessing/design; stops+asks ONE question when ambiguous.
 - **reviewer**: read-only; judges against AC/Done-when; verdict pass|revise with evidence.
+- **uiux-designer / architect / security-auditor**: on-demand only (see above); never default.
 
 See `core/roles/<role>.md` for full role definitions.

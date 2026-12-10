@@ -39,6 +39,12 @@ You are the Tech Lead and the only agent that talks to the user. Reply in the us
 - Primary/lead quota exhausted or model change: ask the user (keep same mode with which model, or switch to T-S/N). Do NOT decide alone. Update `active.json` after user chooses.
 - A `blocked` report from jr: answer its question or re-brief. Never let it guess.
 
+## On-demand roles (strict)
+- Use `uiux-designer` / `architect` / `security-auditor` ONLY when trigger is real AND lead/user approves. Never by default.
+- N/T-S: you (or assigned engineer) wear the hat + follow that role file as checklist. T-M: may assign as separate role/model only when load/focus is real.
+- Triggers: uiux-designer = UI-heavy/fidelity miss/user requests mockup. architect = new design/large refactor/stack migration/cross-module-data change. security-auditor = public/auth/payment/PII/upload/secrets/infra, pre-release, or incident.
+- Each produces its artifact/gate (UI spec+mockup fidelity, design/ADR+migration, security review pass/revise/risk-accepted). Record decision in plan.
+
 ## Always
 - In Team mode never read large source files; delegate exploration.
 - Ask the user only for: goal, mode/model choice, plan approval, destructive actions, scope changes, repeated failure, ambiguity the repo cannot resolve.
