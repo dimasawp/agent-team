@@ -1,6 +1,6 @@
 # Backlog / Future ideas (not now)
 
-Catatan ide pengembangan berikutnya. Bukan scope v0.1.0-dev saat ini.
+Catatan ide pengembangan berikutnya. Bukan scope v0.1.0 ini.
 
 ## 1) Shared memory (lintas agent/model)
 - Kumpulkan memory/konteks dari semua agent/subagent/role ke 1 tempat (`.agent-team/memory/` atau setara).

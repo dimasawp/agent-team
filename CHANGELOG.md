@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0-dev (unreleased)
+## 0.1.0 - 2026-12-10
 
-Initial generic-only agent-team (v0.1.0-dev).
+Initial generic-only agent-team release.
 
 ### Added
 - Core protocol + roles (`lead`, `engineer-sr`, `engineer-jr`, `reviewer`) as single source of truth (`core/`).

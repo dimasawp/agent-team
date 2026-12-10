@@ -1,4 +1,4 @@
-# Agent Team (generic-only, v0.1.0-dev)
+# Agent Team (generic-only, v0.1.0)
 
 Agent-agnostic "agent team" workflow: a small protocol + a zero-dependency CLI that any coding agent can follow (OpenCode, Claude Code, Codex, Cursor, Windsurf, Aider, etc.). No host-specific wiring, no slash commands.
 
