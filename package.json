@@ -1,0 +1,25 @@
+{
+  "name": "agent-team",
+  "version": "0.1.0-dev",
+  "description": "Agent-agnostic agent-team protocol + CLI (generic).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "agent-team": "./install.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "core/",
+    "adapters/generic/",
+    "install.mjs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dimasawp/agent-team.git"
+  }
+}

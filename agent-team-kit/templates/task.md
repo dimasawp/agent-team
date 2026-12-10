@@ -1,0 +1,25 @@
+---
+id: T-01
+status: todo             # todo | running | blocked | done | verified | pass | revise | merged
+tier: jr                 # sr | jr
+scope: backend           # backend | frontend | fullstack | infra | test | docs
+owner: engineer-jr
+base: <output of git rev-parse HEAD>
+allowed_files:
+  - path/or/glob
+---
+# Goal
+<!-- 1-3 sentences -->
+
+# Context
+<!-- paths + line ranges to read; do not explore beyond -->
+
+# Interface contract
+
+# Done when
+<!-- verifiable; map to AC-x -->
+
+# Verify
+<!-- exact commands -->
+
+# Constraints

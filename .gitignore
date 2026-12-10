@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Node (keep deps out; project is zero-dep)
+node_modules/
+npm-debug.log*
+
+# secrets / env
+.env
+.env.*
+
+# agent-team run state (when testing install inside this repo)
+.team/
