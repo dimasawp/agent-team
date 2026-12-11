@@ -22,7 +22,7 @@
      node /path/to/repo/install.mjs --target /tmp/proj
      ```
      Also test: re-run (idempotent), `--force`, `--uninstall`.
-  2. Manual copy path (no installer): copy `core/bin`+`core/templates` -> `.agent-team/`, copy `adapters/generic/AGENT-TEAM.md` -> project root. Must work.
+  2. Manual copy path (no installer): copy `core/bin`+`core/templates`+`core/roles`+`core/PROTOCOL.md` -> `.agent-team/`, copy `adapters/generic/AGENT-TEAM.md` -> project root. Must work.
   3. CLI smoke (in dummy project): `node .agent-team/bin/team.mjs version`, `detect --write`, `status`, `verify`, `guard` (pass/fail case). Confirm install also seeds `.agent-team/active.json`.
   4. Real-agent smoke: in OpenCode / Claude Code / another agent, ask it to "Read AGENT-TEAM.md and follow it" and run a small N (Native) then a small T-S/T-M flow. Confirm it uses `.agent-team/` + `team` CLI and asks goal+mode (no guessing).
   5. Update path: change source -> re-run install -> managed files updated, user/run state untouched.

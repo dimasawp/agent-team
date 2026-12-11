@@ -40,7 +40,7 @@ Options:
   --force        overwrite files not managed by agent-team
   --uninstall    remove managed files (keeps .agent-team/ run state)
 
-Manual install (no installer): copy core/bin+core/templates -> .agent-team/, copy adapters/generic/AGENT-TEAM.md -> project root.`);
+Manual install (no installer): copy core/bin+core/templates+core/roles+core/PROTOCOL.md -> .agent-team/, copy adapters/generic/AGENT-TEAM.md -> project root.`);
 }
 
 function put(dest, content, { managedCheck, force }, written) {

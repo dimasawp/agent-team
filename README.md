@@ -20,9 +20,11 @@ Agent-agnostic "agent team" workflow: a small protocol + a zero-dependency CLI t
 
 ### 1) Manual (no installer, most transparent)
 ```bash
-mkdir -p .agent-team/bin .agent-team/templates
+mkdir -p .agent-team/bin .agent-team/templates .agent-team/roles
 cp -r /path/to/agent-team/core/bin/* .agent-team/bin/
 cp -r /path/to/agent-team/core/templates/* .agent-team/templates/
+cp -r /path/to/agent-team/core/roles/* .agent-team/roles/
+cp /path/to/agent-team/core/PROTOCOL.md .agent-team/PROTOCOL.md
 cp /path/to/agent-team/adapters/generic/AGENT-TEAM.md ./AGENT-TEAM.md
 ```
 Then tell your agent: `Read AGENT-TEAM.md and follow it.`
