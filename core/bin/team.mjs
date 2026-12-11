@@ -111,7 +111,8 @@ function cmdStatus() {
       const id = f.replace(/\.md$/, '');
       const hasResult = t.status === 'done' || t.status === 'blocked' || /(^|\n)##\s+Result\b/i.test(text);
       const hasReview = exists(path.join(TEAM_DIR, 'reviews', `${id}.review.md`)) || exists(path.join(TEAM_DIR, 'review', `${id}.md`));
-      console.log(`${id}: status=${t.status || '?'} tier=${t.tier || '?'} owner=${t.owner || '?'} result=${hasResult ? 'yes' : 'no'} review=${hasReview ? 'yes' : 'no'}`);
+      const hasSecurity = exists(path.join(TEAM_DIR, 'reviews', `${id}.security.md`));
+      console.log(`${id}: status=${t.status || '?'} tier=${t.tier || '?'} owner=${t.owner || '?'} result=${hasResult ? 'yes' : 'no'} review=${hasReview ? 'yes' : 'no'} security=${hasSecurity ? 'yes' : 'no'}`);
     }
   }
   const b = sh('git branch --show-current');
@@ -351,7 +352,7 @@ function help() {
   status                       active run summary (reads .agent-team/active.json)
   detect [--write] [--force]   detect stack/checks -> .agent-team/project.json
   verify [lint typecheck test] run checks from project.json (tier 0, no LLM)
-  guard <task.md> [--base r]   changed files must be inside allowed_files
+  guard <task.md> [--base r] [--strict]  changed files must be inside allowed_files
   see <img> --q "..."          vision model describes an image as text
   shot <url>                   screenshot + overflow/console checks (needs playwright)
   version                      show version and update hint`);

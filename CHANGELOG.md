@@ -4,6 +4,15 @@
 
 ### Added
 - On-demand roles (strict, lead/user-approved, not default): `uiux-designer`, `architect`, `security-auditor` with triggers + artifacts/gates. N/T-S = hat/checklist; T-M = separate role/model only when load/focus is real.
+- `guard --strict` option; `status` reports on-demand security review files (`<id>.security.md`).
+
+### Changed
+- Protocol/lead/README/USAGE/DECISIONS/BACKLOG updated to document on-demand role triggers and artifacts.
+- `guard` treats `.agent-team/` run-state as exempt and allows sibling-task allowed files by default (use `--strict` for old behavior).
+- Installer copies all `core/templates/*` and `core/roles/*` (on-demand roles + review template no longer missed).
+
+### Removed
+- Frozen `archive/agent-team-kit/` reference.
 
 ## 0.1.0 - 2026-12-10
 

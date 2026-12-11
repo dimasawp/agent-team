@@ -17,7 +17,7 @@ Agent asks goal + mode (and model for S/M). It must not guess.
 - `active.json` — active run pointer (`run, mode, status, models`). Read first.
 - `plans/YYYYMMDD-<slug>.<status>.md` — one file per run (plan + `## Result` + `## Revision N`). Status: `draft|active|paused|blocked|done|canceled`.
 - `tasks/T-xx.md` — brief + appended `## Result` (active run only).
-- `reviews/T-xx.review.md` — review (active run only; Team writes per task).
+- `reviews/T-xx.review.md` — review (active run only; Team writes per task). Optional security review: `reviews/<id>.security.md` (shown by `status`).
 - `project.json` (detect output) / `config.json` (local config; no secrets, env var names only).
 - `manifest.json` — managed-file manifest (installer).
 
@@ -39,7 +39,7 @@ Never push. Never run destructive git unless user asked.
 ## On-demand roles (strict)
 - `uiux-designer`, `architect`, `security-auditor` — NOT default. Use only when trigger is real AND lead/user approves.
 - N/T-S: lead/engineer wears the hat. T-M: separate role/model only when load/focus is real.
-- Artifacts/gates: UI spec+mockup fidelity; design/ADR+migration+rollback; security review (`pass|revise|risk-accepted`).
+- Artifacts/gates: UI spec+mockup fidelity; design/ADR+migration+rollback; security review (`pass|revise|risk-accepted`, file `reviews/<id>.security.md`).
 
 ## Images / documents
 - View images via `node .agent-team/bin/team.mjs see <path> --q "<criterion>"` (path anywhere). Do not attach images. Needs vision model + API key env (see `config.json` `vision`).
