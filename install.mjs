@@ -67,10 +67,11 @@ function install(target) {
 
   // core -> .agent-team/
   put(path.join(teamHome, 'bin', 'team.mjs'), readSrc('core/bin/team.mjs'), unmanaged, written);
-  for (const t of ['plan.md', 'task.md', 'result.md']) {
+  const listMd = (dir) => fs.readdirSync(path.join(HERE, 'core', dir)).filter((f) => f.endsWith('.md')).sort();
+  for (const t of listMd('templates')) {
     put(path.join(teamHome, 'templates', t), readSrc(`core/templates/${t}`), unmanaged, written);
   }
-  for (const r of ['lead.md', 'engineer-sr.md', 'engineer-jr.md', 'reviewer.md']) {
+  for (const r of listMd('roles')) {
     put(path.join(teamHome, 'roles', r), readSrc(`core/roles/${r}`), unmanaged, written);
   }
   put(path.join(teamHome, 'PROTOCOL.md'), readSrc('core/PROTOCOL.md'), unmanaged, written);

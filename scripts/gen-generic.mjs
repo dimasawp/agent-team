@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8').trimEnd();
 const proto = read('core/PROTOCOL.md');
-const roles = ['lead', 'engineer-sr', 'engineer-jr', 'reviewer', 'uiux-designer', 'architect', 'security-auditor']
+// Only always-loaded roles are inlined. On-demand roles (uiux-designer, architect, security-auditor) stay as files in
+// .agent-team/roles/ and are read only when triggered + approved, which keeps the always-loaded guide small.
+const roles = ['lead', 'engineer-sr', 'engineer-jr', 'reviewer']
   .map((n) => read(`core/roles/${n}.md`)).join('\n\n---\n\n');
 
 const out = `<!-- GENERATED from core/PROTOCOL.md + core/roles/*.md. Edit core/, then regenerate. -->

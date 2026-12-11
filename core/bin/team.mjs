@@ -225,7 +225,7 @@ function cmdVerify() {
 // ---------- guard (scope guard: changed files must match allowed_files) ----------
 function cmdGuard() {
   const file = argv[1];
-  if (!file || file.startsWith('-')) die('usage: guard <brief.md> [--base <ref>]');
+  if (!file || file.startsWith('-')) die('usage: guard <brief.md> [--base <ref>] [--strict]');
   if (!exists(file)) die(`guard: brief not found: ${file}`);
   const fm = parseFrontMatter(read(file));
   const allowed = Array.isArray(fm.allowed_files) ? fm.allowed_files.filter(Boolean) : [];
@@ -238,8 +238,26 @@ function cmdGuard() {
   d.stdout.split(/\r?\n/).filter(Boolean).forEach((x) => changed.add(x));
   sh('git ls-files --others --exclude-standard').stdout.split(/\r?\n/).filter(Boolean).forEach((x) => changed.add(x));
   const regs = allowed.map(globToRegex);
-  const bad = [...changed].filter((x) => !/^\.team\//.test(x) && !regs.some((r) => r.test(x)));
-  if (!bad.length) { console.log(`GUARD: PASS (${changed.size} changed file(s), all within allowed_files; base=${base})`); return; }
+  // Other tasks of the same run share the working tree (uncommitted work, parallel tasks): a file that matches a
+  // SIBLING brief's allowed_files (and not this one's) is that sibling's work; its own guard checks it. --strict disables.
+  const sib = [];
+  if (!has('--strict')) {
+    const tdir = path.dirname(path.resolve(file));
+    for (const f of fs.readdirSync(tdir)) {
+      if (!/^T-[\w-]+\.md$/.test(f) || path.resolve(tdir, f) === path.resolve(file)) continue;
+      const sfm = parseFrontMatter(read(path.join(tdir, f)));
+      (Array.isArray(sfm.allowed_files) ? sfm.allowed_files : []).filter(Boolean).forEach((g) => sib.push(globToRegex(g)));
+    }
+  }
+  // run state is not source; installed tooling (bin/, roles/, templates/) is NOT exempt
+  const STATE = /^\.agent-team\/(plans|tasks|reviews|shots|inbox)\/|^\.agent-team\/(active|project|config|manifest)\.json$|^\.team\//;
+  let skipped = 0;
+  const bad = [...changed].filter((x) => {
+    if (STATE.test(x) || regs.some((r) => r.test(x))) return false;
+    if (sib.some((r) => r.test(x))) { skipped++; return false; }
+    return true;
+  });
+  if (!bad.length) { console.log(`GUARD: PASS (${changed.size} changed file(s); ${skipped} belong to sibling tasks; base=${base})`); return; }
   console.log(`GUARD: FAIL — files outside allowed_files (base=${base}):`);
   bad.forEach((x) => console.log('  ' + x));
   process.exit(1);
