@@ -22,5 +22,4 @@ Initial generic-only agent-team release.
 - Docs: README, RELEASING, DECISIONS, BACKLOG. MIT license.
 
 ### Notes
-- `agent-team-kit/` kept as frozen reference under `archive/agent-team-kit/`.
 - No auto-update; re-run install to update. After update, ask agent to `Read AGENT-TEAM.md and follow it.`

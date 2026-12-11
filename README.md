@@ -86,7 +86,6 @@ core/        bin/ templates/ PROTOCOL.md roles/   <- SINGLE source of truth
 adapters/
   generic/   AGENT-TEAM.md                         <- generated from core
 scripts/     gen-generic.mjs                       <- regenerates AGENT-TEAM.md
-archive/     agent-team-kit/ (frozen reference)
 docs/        notes (e.g. RELEASING.md)
 ```
 Change roles/protocol in `core/` only, then regenerate `AGENT-TEAM.md` (`node scripts/gen-generic.mjs`).
