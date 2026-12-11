@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const VERSION = '0.1.1-dev';
+const VERSION = '0.1.1';
 const MARK = `<!-- agent-team:managed v${VERSION} -->`;
 const MANAGED_RE = /<!-- agent-team:managed/;
 

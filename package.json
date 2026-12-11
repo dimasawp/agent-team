@@ -1,6 +1,6 @@
 {
   "name": "agent-team",
-  "version": "0.1.1-dev",
+  "version": "0.1.1",
   "description": "Agent-agnostic agent-team protocol + CLI (generic).",
   "license": "MIT",
   "type": "module",

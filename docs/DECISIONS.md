@@ -25,5 +25,5 @@ Catatan diskusi/keputusan penting. Ringkas.
 
 ### Status implementasi
 - **v0.1:** Opsi A — UI/UX spec checklist wajib saat UI disentuh (semua mode), mockup hanya on-request, review file per task wajib, aturan gambar pakai `team see`.
-- **v0.1.1-dev (dev):** tambah 3 role on-demand `uiux-designer`, `architect`, `security-auditor` (+ gate/artifact). Syarat ketat: aktif hanya saat trigger terpenuhi DAN ada permintaan/persetujuan lead dan/atau user; N/T-S = lead/engineer pakai "topi"+checklist (tanpa role terpisah), T-M = role/model terpisah hanya bila beban nyata. Bukan default.
+- **v0.1.1:** tambah 3 role on-demand `uiux-designer`, `architect`, `security-auditor` (+ gate/artifact). Syarat ketat: aktif hanya saat trigger terpenuhi DAN ada permintaan/persetujuan lead dan/atau user; N/T-S = lead/engineer pakai "topi"+checklist (tanpa role terpisah), T-M = role/model terpisah hanya bila beban nyata. Bukan default.
 - File mockup contoh dihapus; tidak di-commit.
