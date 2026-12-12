@@ -2,10 +2,10 @@
 
 Catatan ide pengembangan berikutnya. Bukan scope v0.1.0 ini.
 
-## 1) Shared memory (lintas agent/model)
-- Kumpulkan memory/konteks dari semua agent/subagent/role ke 1 tempat (`.agent-team/memory/` atau setara).
-- Saat model berganti/sesi baru, konteks tetap tersedia; agent hanya baca bagian yang relevan/dibutuhkan (hemat token).
-- Perlu aturan: apa yang disimpan (keputusan, progres, blocker, preferensi user), format ringkas, dan batas ukuran/retensi.
+## 1) Shared memory (lintas agent/model) — C1 specced
+- Spec: `docs/C1-MEMORY-SPEC.md` (locked). C1-inti: `memory.md` (share-safe) + `resume.md` (local) + `memory.local.md` (optional local) + rules/guard/installer/docs.
+- C1 follow-up (same release, commit 2): `team memory check` (CLI, no LLM) — header/limit/date+ref/path-exists check.
+- Saat model/sesi berganti, konteks durable tetap tersedia; agent baca bagian relevan saja (hemat token).
 
 ## 2) Integrasi tools desain eksternal
 - Hubungkan ke tools desain: Stitch / Figma / Paper / dll, atau buat tool desain sederhana sendiri.

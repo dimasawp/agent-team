@@ -2,6 +2,13 @@
 
 Catatan diskusi/keputusan penting. Ringkas.
 
+## 2026-12-11 — C1 shared memory/resume (locked)
+
+### Keputusan
+- **C1-inti (spec locked):** `.agent-team/memory.md` (share-safe, durable: snapshot/project map/decisions/prefs/lessons) + `.agent-team/resume.md` (local resume pointer) + `.agent-team/memory.local.md` (opsional local). Lead-only tulis/baca; memory = hint (verify ke code/state). No secrets/PII/env values. Soft limit ~150 baris/~2k token.
+- **Delivery:** 1 rilis, 2 commit (C1-inti lalu `team memory check` no-LLM). Guard exempt memory/resume/local.
+- Spec: `docs/C1-MEMORY-SPEC.md`. C2 spec: `docs/C2-DESIGN-SPEC.md`.
+
 ## 2026-12-10 — UI/UX spec, mockup, dan kapan tambah role
 
 ### Konteks

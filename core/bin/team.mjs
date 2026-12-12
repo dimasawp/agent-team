@@ -251,7 +251,7 @@ function cmdGuard() {
     }
   }
   // run state is not source; installed tooling (bin/, roles/, templates/) is NOT exempt
-  const STATE = /^\.agent-team\/(plans|tasks|reviews|shots|inbox)\/|^\.agent-team\/(active|project|config|manifest)\.json$|^\.team\//;
+  const STATE = /^\.agent-team\/(plans|tasks|reviews|shots|inbox)\/|^\.agent-team\/(active|project|config|manifest|memory|memory\.local|resume)\.(json|md)$|^\.team\//;
   let skipped = 0;
   const bad = [...changed].filter((x) => {
     if (STATE.test(x) || regs.some((r) => r.test(x))) return false;

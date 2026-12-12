@@ -74,6 +74,7 @@ node /path/to/agent-team/install.mjs --target /path/to/your-project --uninstall
 - `plans/YYYYMMDD-<slug>.<status>.md` — one file per run (plan + result). Status: `draft|active|paused|blocked|done|canceled`.
 - `tasks/T-xx.md` — task brief + result (active run only). `reviews/T-xx.review.md` (Team: written per task). `status` also shows `*.security.md` when present.
 - `project.json` / `config.json` — project config (config holds no secrets, env var names only).
+- `memory.md` — durable project memory (share-safe, no secrets/PII/env). `resume.md` — local resume pointer across model/session change (hint; verify against code/state).
 - Revisions update the SAME plan file (`## Revision N`). A follow-up continues the same run/mode (no re-triage to N). If a primary model hits quota, the agent asks you how to proceed (no silent switch).
 
 ## How to update

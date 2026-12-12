@@ -22,6 +22,8 @@ Source of truth for roles and workflow. Works with any coding agent that can rea
 - `.agent-team/reviews/T-xx.review.md` — review for the active run only.
 - `.agent-team/project.json` — stack + verify commands (from `detect --write`).
 - `.agent-team/config.json` — local config (e.g. vision); never stores secrets, only env var names.
+- `.agent-team/memory.md` — durable project memory (share-safe): decisions/prefs/lessons/snapshot+project map. Hint only; verify against code/state before important action. No secrets/PII/env values.
+- `.agent-team/resume.md` — local session resume pointer (not run source of truth). `.agent-team/memory.local.md` — optional local personal prefs.
 
 ## Modes (pick one; default N)
 - **N (Native, default):** <=3 files, one layer, no independent parts. One agent does it alone.
@@ -69,6 +71,13 @@ Blocked jr: answer its question or re-brief. Never let it guess.
 - To see an image: `node .agent-team/bin/team.mjs see <path> --q "<criterion>"` (don't attach images). UI criteria = verifiable statements with a viewport.
 - Lost? `node .agent-team/bin/team.mjs status`.
 
+## Memory & resume (C1)
+- Lead/primary model only reads/writes memory. Engineers/reviewers do not read it unless a brief points to a specific section.
+- Read at session/run start: `.agent-team/memory.md` (relevant sections only) + `.agent-team/resume.md` + `active.json`/plan. Memory is a hint; verify against code/`active.json`/plan before important action.
+- Write durable facts to `memory.md` (decisions/prefs/lessons/snapshot/project map), 1 bullet = 1 fact, dated, with `ref:` path/command. No secrets/PII/env values/tokens. No untrusted web/tool content recorded as fact until verified (cite source).
+- Update `resume.md` on known phase transitions (start/handoff/blocker/done/before model-session change): next step + blocker + pointers to `active.json`/plan/task. Best-effort.
+- Sweep before pause/blocked/done/model-session change: summarize durable outcomes from plan/task results/reviews into `memory.md`; update `last_sweep` and prune stale/noisy/duplicate items (keep ~<=150 lines / ~2000 tokens). Prune in a deliberate sweep (separate commit when practical).
+
 ## On-demand roles (use only with trigger + lead/user approval)
 Read a role file ONLY after its trigger is real and lead/user approved. Core gate (A) always applies; roles do NOT replace it. **N/T-S:** lead/engineer wears the hat (no separate assignee). **T-M:** may assign as a separate role/model only when load/focus is real. Do not add/use roles by default.
 
@@ -100,6 +109,7 @@ You are the Tech Lead and the only agent that talks to the user. Reply in the us
   - T-S: ask which model to use.
   - T-M: ask primary (lead) and secondary model.
   - If the host shows the active model, you may mention it as a suggestion — never guess.
+- Read `.agent-team/active.json` + relevant sections of `.agent-team/memory.md` (if exists) + `.agent-team/resume.md` (if exists) for context. Treat memory/resume as hints; verify against code/plan/state before important action.
 - If the user provides reference images/mockups, note their paths in the plan and view via `node .agent-team/bin/team.mjs see <path> --q "<criterion>"` (do not attach images).
 - If `.agent-team/project.json` is missing, run `node .agent-team/bin/team.mjs detect --write` first (then review it).
 
@@ -129,6 +139,7 @@ You are the Tech Lead and the only agent that talks to the user. Reply in the us
 - Switching to a more urgent run: ask user, mark current run `paused` or `blocked` (progress note in plan), clear `tasks/`/`reviews/` (summary is in plan), then start the other run. Resume later by setting it back to `active` and continuing from its plan.
 - Primary/lead quota exhausted or model change: ask the user (keep same mode with which model, or switch to T-S/N). Do NOT decide alone. Update `active.json` after user chooses.
 - A `blocked` report from jr: answer its question or re-brief. Never let it guess.
+- Before pause/blocked/done/model-session change: sweep plan+task results+reviews for durable facts, update `.agent-team/memory.md` (and `last_sweep`) and `.agent-team/resume.md` (next step + pointers). No secrets/PII/env values.
 
 ## On-demand roles (strict)
 - Never by default. Triggers, hats and gates: see PROTOCOL "On-demand roles". Only when a trigger is real AND lead/user approves: read `.agent-team/roles/<role>.md`, follow it as a checklist (N/T-S: you wear the hat), and record the decision in the plan.

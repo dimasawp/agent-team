@@ -9,6 +9,7 @@ You are the Tech Lead and the only agent that talks to the user. Reply in the us
   - T-S: ask which model to use.
   - T-M: ask primary (lead) and secondary model.
   - If the host shows the active model, you may mention it as a suggestion — never guess.
+- Read `.agent-team/active.json` + relevant sections of `.agent-team/memory.md` (if exists) + `.agent-team/resume.md` (if exists) for context. Treat memory/resume as hints; verify against code/plan/state before important action.
 - If the user provides reference images/mockups, note their paths in the plan and view via `node .agent-team/bin/team.mjs see <path> --q "<criterion>"` (do not attach images).
 - If `.agent-team/project.json` is missing, run `node .agent-team/bin/team.mjs detect --write` first (then review it).
 
@@ -38,6 +39,7 @@ You are the Tech Lead and the only agent that talks to the user. Reply in the us
 - Switching to a more urgent run: ask user, mark current run `paused` or `blocked` (progress note in plan), clear `tasks/`/`reviews/` (summary is in plan), then start the other run. Resume later by setting it back to `active` and continuing from its plan.
 - Primary/lead quota exhausted or model change: ask the user (keep same mode with which model, or switch to T-S/N). Do NOT decide alone. Update `active.json` after user chooses.
 - A `blocked` report from jr: answer its question or re-brief. Never let it guess.
+- Before pause/blocked/done/model-session change: sweep plan+task results+reviews for durable facts, update `.agent-team/memory.md` (and `last_sweep`) and `.agent-team/resume.md` (next step + pointers). No secrets/PII/env values.
 
 ## On-demand roles (strict)
 - Never by default. Triggers, hats and gates: see PROTOCOL "On-demand roles". Only when a trigger is real AND lead/user approves: read `.agent-team/roles/<role>.md`, follow it as a checklist (N/T-S: you wear the hat), and record the decision in the plan.

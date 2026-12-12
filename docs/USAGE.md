@@ -19,6 +19,8 @@ Agent asks goal + mode (and model for S/M). It must not guess.
 - `tasks/T-xx.md` — brief + appended `## Result` (active run only).
 - `reviews/T-xx.review.md` — review (active run only; Team writes per task). Optional security review: `reviews/<id>.security.md` (shown by `status`).
 - `project.json` (detect output) / `config.json` (local config; no secrets, env var names only).
+- `memory.md` — durable project memory (share-safe): snapshot/project map, decisions, prefs, lessons. Hint only; verify before action. No secrets/PII/env values.
+- `resume.md` — local session resume pointer (next step + pointers; not run source of truth). `memory.local.md` optional local personal prefs.
 - `manifest.json` — managed-file manifest (installer).
 
 Only one run `active` at a time. New run: confirm, clear `tasks/`+`reviews/` (summary stays in plan), then set new `active.json`. Revision/follow-up: same run+mode, edit same plan file (no re-triage to N).
@@ -44,6 +46,7 @@ Never push. Never run destructive git unless user asked.
 ## Images / documents
 - View images via `node .agent-team/bin/team.mjs see <path> --q "<criterion>"` (path anywhere). Do not attach images. Needs vision model + API key env (see `config.json` `vision`).
 - PDF/Word/Excel: `see` not supported; export to image or read as text.
+
 
 ## Migration from old `.team/`
 1. Re-run install (creates `.agent-team/` managed files + seeds `active.json`).
