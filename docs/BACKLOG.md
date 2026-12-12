@@ -18,5 +18,5 @@ Notes for future development. Not in v0.1.0 scope.
 - Pattern stays: trigger + artifact+gate + benefit>overhead. N/T-S = hat/checklist; T-M = separate only when load/focus is real.
 
 ## Related notes (current decisions)
-- UI/UX spec (checklist) wajib saat pekerjaan menyentuh UI, di semua mode (N/T-S/T-M).
+- UI/UX spec (checklist) is required when work touches UI, in all modes (N/T-S/T-M).
 - Visual mockup/design is created only when the user requests it.
