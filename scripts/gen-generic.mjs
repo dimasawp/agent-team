@@ -19,8 +19,10 @@ Use this with ANY coding agent (OpenCode, Claude Code, Codex, Cursor, etc.). No 
 
 ## How to use
 - Read this file, then follow the protocol below.
+- New session / after update: tell the agent \`Read AGENT-TEAM.md and follow it.\` (or put that line in \`AGENTS.md\`/\`CLAUDE.md\`).
+- First-time memory on an existing project (or after memory reset): ask the agent to \`Index/sweep this project and fill .agent-team/memory.md now (edit the file, not chat) using C1 format (Snapshot/Project map/Decisions/Preferences(project)/Lessons). Fill every section from actual project state. Each bullet dated + ref:. No secrets/PII/env values. Do not put personal/per-session model or mode choices in Preferences (project). Memory = hint; verify against code/state. Then update .agent-team/resume.md with current pointer.\`
 - Run CLI (no install needed beyond Node >= 18): \`node .agent-team/bin/team.mjs <command>\` (from project root).
-- State lives in \`.agent-team/\` (active.json + plans/tasks/reviews). It is the source of truth.
+- State lives in \`.agent-team/\` (active.json + plans/tasks/reviews/memory.md/resume.md). It is the source of truth.
 - To act as a role, follow that role's section exactly. For a delegated task, give the engineer only: \`Execute .agent-team/tasks/T-xx.md\`.
 
 ---

@@ -54,7 +54,7 @@ Never push. Never run destructive git unless user asked.
 
 ## First-time C1 / memory sweep (existing project)
 - Installer seeds `memory.md` + `resume.md` (never overwrites) and does NOT auto-fill content or auto-edit `.gitignore` (project-owned).
-- After install/update, ask the lead to sweep/fill memory, e.g.: `Index/sweep this project and fill .agent-team/memory.md using C1 format (Snapshot/Project map/Decisions/Preferences(project)/Lessons). Each bullet dated + ref:. No secrets/PII/env values. Memory = hint; verify against code/state.`
+- After install/update, ask the lead to sweep/fill memory, e.g.: `Index/sweep this project and fill .agent-team/memory.md now (edit the file, not chat) using C1 format (Snapshot/Project map/Decisions/Preferences(project)/Lessons). Fill every section from actual project state. Each bullet dated + ref:. No secrets/PII/env values. Do not put personal/per-session model or mode choices in Preferences (project). Memory = hint; verify against code/state.`
 - `.gitignore` choice (project-owned): ignore all `.agent-team/` (simple) OR share-selective (`.agent-team/*` + `!.agent-team/memory.md`).
 
 ## Migration from old `.team/`

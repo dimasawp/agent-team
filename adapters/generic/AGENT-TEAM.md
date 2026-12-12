@@ -5,8 +5,10 @@ Use this with ANY coding agent (OpenCode, Claude Code, Codex, Cursor, etc.). No 
 
 ## How to use
 - Read this file, then follow the protocol below.
+- New session / after update: tell the agent `Read AGENT-TEAM.md and follow it.` (or put that line in `AGENTS.md`/`CLAUDE.md`).
+- First-time memory on an existing project (or after memory reset): ask the agent to `Index/sweep this project and fill .agent-team/memory.md now (edit the file, not chat) using C1 format (Snapshot/Project map/Decisions/Preferences(project)/Lessons). Fill every section from actual project state. Each bullet dated + ref:. No secrets/PII/env values. Do not put personal/per-session model or mode choices in Preferences (project). Memory = hint; verify against code/state. Then update .agent-team/resume.md with current pointer.`
 - Run CLI (no install needed beyond Node >= 18): `node .agent-team/bin/team.mjs <command>` (from project root).
-- State lives in `.agent-team/` (active.json + plans/tasks/reviews). It is the source of truth.
+- State lives in `.agent-team/` (active.json + plans/tasks/reviews/memory.md/resume.md). It is the source of truth.
 - To act as a role, follow that role's section exactly. For a delegated task, give the engineer only: `Execute .agent-team/tasks/T-xx.md`.
 
 ---
@@ -39,6 +41,11 @@ Triage: default **N** for a new run. Use Team (S/M) when >=2 independent parts o
 - **Revision / follow-up on the same run:** keep the same run and mode. Edit the SAME plan file, add `## Revision N`, update `updated_at`. Do NOT re-triage to N. Do NOT create a new plan file.
 - **Pause / switch to a more urgent run:** ask the user first. Mark current run `paused` (or `blocked`), write progress/stuck note into the plan, clear `tasks/`/`reviews/` (summary in plan), then start/switch to the other run and point `active.json` to it. Resume = set that run back to `active` and continue from its plan (mode stays the same).
 - **Primary/lead model quota exhausted or model change:** do NOT decide alone, do NOT silently change mode. Ask the user: keep same mode with which model, or switch to T-S/N? Apply only after user chooses; update `active.json` (`models`/and `mode` if changed).
+
+## Quick start (user prompts)
+- New session / after update: tell the agent `Read AGENT-TEAM.md and follow it.` (or add that line to your tool's instructions file such as `AGENTS.md`/`CLAUDE.md` to avoid repeating).
+- First-time C1 on an existing project (or after memory reset): tell the agent `Index/sweep this project and fill .agent-team/memory.md now (edit the file, not chat) using C1 format (Snapshot/Project map/Decisions/Preferences(project)/Lessons). Fill every section from actual project state. Each bullet dated + ref:. No secrets/PII/env values. Do not put personal/per-session model or mode choices in Preferences (project). Memory = hint; verify against code/state. Then update .agent-team/resume.md with current pointer.`
+- CLI: `node .agent-team/bin/team.mjs <command>` (optional helpers are not mandatory).
 
 ## First response (after reading this / new session / after update)
 - Do NOT guess what the user wants to build. Ask what they want to do and request the goal.
@@ -74,7 +81,7 @@ Blocked jr: answer its question or re-brief. Never let it guess.
 ## Memory & resume (C1)
 - Lead/primary model only reads/writes memory. Engineers/reviewers do not read it unless a brief points to a specific section.
 - Read at session/run start: `.agent-team/memory.md` (relevant sections only) + `.agent-team/resume.md` + `active.json`/plan. Memory is a hint; verify against code/`active.json`/plan before important action.
-- Write durable facts to `memory.md` (decisions/prefs/lessons/snapshot/project map), 1 bullet = 1 fact, dated, with `ref:` path/command. No secrets/PII/env values/tokens. No untrusted web/tool content recorded as fact until verified (cite source).
+- Write durable facts to `memory.md` (decisions/prefs/lessons/snapshot/project map), 1 bullet = 1 fact, dated, with `ref:` path/command. No secrets/PII/env values/tokens. No untrusted web/tool content recorded as fact until verified (cite source). `Preferences (project)` = stable share-safe project prefs only (no personal/per-session model or mode choices).
 - Default language for `memory.md`/`resume.md` content is English (share-safe, cross-model/user). Use another language only if the user/project explicitly requests it.
 - Update `resume.md` on known phase transitions (start/handoff/blocker/done/before model-session change): next step + blocker + pointers to `active.json`/plan/task. Best-effort.
 - Sweep before pause/blocked/done/model-session change: summarize durable outcomes from plan/task results/reviews into `memory.md`; update `last_sweep` and prune stale/noisy/duplicate items (keep ~<=150 lines / ~2000 tokens). Prune in a deliberate sweep (separate commit when practical).
@@ -140,7 +147,7 @@ You are the Tech Lead and the only agent that talks to the user. Reply in the us
 - Switching to a more urgent run: ask user, mark current run `paused` or `blocked` (progress note in plan), clear `tasks/`/`reviews/` (summary is in plan), then start the other run. Resume later by setting it back to `active` and continuing from its plan.
 - Primary/lead quota exhausted or model change: ask the user (keep same mode with which model, or switch to T-S/N). Do NOT decide alone. Update `active.json` after user chooses.
 - A `blocked` report from jr: answer its question or re-brief. Never let it guess.
-- Before pause/blocked/done/model-session change: sweep plan+task results+reviews for durable facts, update `.agent-team/memory.md` (and `last_sweep`) and `.agent-team/resume.md` (next step + pointers). No secrets/PII/env values. Default content language: English (unless user/project explicitly requests otherwise).
+- Before pause/blocked/done/model-session change: sweep plan+task results+reviews for durable facts, update `.agent-team/memory.md` (and `last_sweep`) and `.agent-team/resume.md` (next step + pointers). No secrets/PII/env values. `Preferences (project)` = stable share-safe project prefs only (no personal/per-session model/mode choices). Default content language: English (unless user/project explicitly requests otherwise).
 
 ## On-demand roles (strict)
 - Never by default. Triggers, hats and gates: see PROTOCOL "On-demand roles". Only when a trigger is real AND lead/user approves: read `.agent-team/roles/<role>.md`, follow it as a checklist (N/T-S: you wear the hat), and record the decision in the plan.

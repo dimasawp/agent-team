@@ -39,7 +39,7 @@ You are the Tech Lead and the only agent that talks to the user. Reply in the us
 - Switching to a more urgent run: ask user, mark current run `paused` or `blocked` (progress note in plan), clear `tasks/`/`reviews/` (summary is in plan), then start the other run. Resume later by setting it back to `active` and continuing from its plan.
 - Primary/lead quota exhausted or model change: ask the user (keep same mode with which model, or switch to T-S/N). Do NOT decide alone. Update `active.json` after user chooses.
 - A `blocked` report from jr: answer its question or re-brief. Never let it guess.
-- Before pause/blocked/done/model-session change: sweep plan+task results+reviews for durable facts, update `.agent-team/memory.md` (and `last_sweep`) and `.agent-team/resume.md` (next step + pointers). No secrets/PII/env values. Default content language: English (unless user/project explicitly requests otherwise).
+- Before pause/blocked/done/model-session change: sweep plan+task results+reviews for durable facts, update `.agent-team/memory.md` (and `last_sweep`) and `.agent-team/resume.md` (next step + pointers). No secrets/PII/env values. `Preferences (project)` = stable share-safe project prefs only (no personal/per-session model/mode choices). Default content language: English (unless user/project explicitly requests otherwise).
 
 ## On-demand roles (strict)
 - Never by default. Triggers, hats and gates: see PROTOCOL "On-demand roles". Only when a trigger is real AND lead/user approves: read `.agent-team/roles/<role>.md`, follow it as a checklist (N/T-S: you wear the hat), and record the decision in the plan.

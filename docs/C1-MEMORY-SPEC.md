@@ -40,7 +40,7 @@ Sections:
 - `## Snapshot (verified: YYYY-MM-DD)` — what the project is, stack/entry, important commands (pointer to `project.json`/README).
 - `## Project map` — key modules/areas/components/assets + path + short purpose (module-level, not full inventory).
 - `## Decisions` — durable, dated.
-- `## Preferences (project)` — project/team conventions/preferences (not personal).
+- `## Preferences (project)` — stable share-safe project/team conventions only (not personal; no per-session model/mode choices).
 - `## Lessons/Constraints` — still applicable.
 
 Entry format: `- YYYY-MM-DD [tag/run] <fact> (ref: <path|command>)`
