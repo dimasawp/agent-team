@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 
 const cwd = process.cwd();
 const TEAM_DIR = path.join(cwd, '.agent-team');
-const VERSION = '0.1.1';
+const VERSION = '0.1.2';
 const argv = process.argv.slice(2);
 const cmd = argv[0];
 

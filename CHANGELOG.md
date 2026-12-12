@@ -1,14 +1,16 @@
 # Changelog
 
-## Unreleased (C1/C2 in progress)
+## 0.1.2 - 2026-12-12
 
 ### Added
-- C1-inti (project memory/resume): `.agent-team/memory.md` (durable, share-safe) + `.agent-team/resume.md` (local resume pointer) + optional `.agent-team/memory.local.md`. Protocol/lead rules: lead-only, read on session start, sweep before pause/blocked/done/model-session change; memory is hint (verify against code/state); no secrets/PII/env values.
+- C1 project memory/resume: `.agent-team/memory.md` (durable, share-safe) + `.agent-team/resume.md` (local resume pointer) + optional `.agent-team/memory.local.md`. Protocol/lead rules: lead-only, read on session start, sweep before pause/blocked/done/model-session change; memory is hint (verify against code/state); no secrets/PII/env values.
 - C1 follow-up: `team memory check` (optional helper, no LLM, no auto-fix) for memory.md sanity checks.
 - Specs locked: `docs/C1-MEMORY-SPEC.md`, `docs/C2-DESIGN-SPEC.md`.
+- Quick-start prompts in generated `AGENT-TEAM.md`/PROTOCOL for new session and first-time memory sweep.
 
 ### Changed
-- `guard` exempts memory/resume state files. Installer seeds `memory.md` and `resume.md` (no overwrite).
+- `guard` exempts memory/resume state files. Installer seeds `memory.md` and `resume.md` (no overwrite, no auto-fill).
+- Memory/resume default content language clarified as English; `Preferences (project)` clarified as stable share-safe project prefs only (no personal/per-session model/mode choices).
 - Docs/AGENT-TEAM regenerated for memory/resume workflow.
 
 ## 0.1.1 - 2026-12-11
