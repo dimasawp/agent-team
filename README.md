@@ -67,6 +67,7 @@ node /path/to/agent-team/install.mjs --target /path/to/your-project --uninstall
    - `node .agent-team/bin/team.mjs verify` — run lint/typecheck/test from project.json
    - `node .agent-team/bin/team.mjs guard .agent-team/tasks/T-xx.md` — enforce allowed_files
    - `node .agent-team/bin/team.mjs status` — show active run (reads `active.json`)
+   - `node .agent-team/bin/team.mjs memory check` — optional memory.md sanity check (no LLM)
    - `node .agent-team/bin/team.mjs version` — show version
 
 ## Run state (`.agent-team/`)

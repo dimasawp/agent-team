@@ -4,6 +4,7 @@
 
 ### Added
 - C1-inti (project memory/resume): `.agent-team/memory.md` (durable, share-safe) + `.agent-team/resume.md` (local resume pointer) + optional `.agent-team/memory.local.md`. Protocol/lead rules: lead-only, read on session start, sweep before pause/blocked/done/model-session change; memory is hint (verify against code/state); no secrets/PII/env values.
+- C1 follow-up: `team memory check` (optional helper, no LLM, no auto-fix) for memory.md sanity checks.
 - Specs locked: `docs/C1-MEMORY-SPEC.md`, `docs/C2-DESIGN-SPEC.md`.
 
 ### Changed

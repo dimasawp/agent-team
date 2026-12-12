@@ -47,6 +47,9 @@ Never push. Never run destructive git unless user asked.
 - View images via `node .agent-team/bin/team.mjs see <path> --q "<criterion>"` (path anywhere). Do not attach images. Needs vision model + API key env (see `config.json` `vision`).
 - PDF/Word/Excel: `see` not supported; export to image or read as text.
 
+## Optional helpers
+- `node .agent-team/bin/team.mjs memory check` — sanity-check `memory.md` (header/date/ref/path, line limit). Optional helper (no LLM, no auto-fix); workflow does not require it.
+
 
 ## Migration from old `.team/`
 1. Re-run install (creates `.agent-team/` managed files + seeds `active.json`).

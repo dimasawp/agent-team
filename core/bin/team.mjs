@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Agent Team CLI. Zero dependencies, Node >= 18.
-// Commands: status | detect | verify | guard | see | shot | version | help
+// Commands: status | detect | verify | guard | memory | see | shot | version | help
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -264,6 +264,50 @@ function cmdGuard() {
   process.exit(1);
 }
 
+// ---------- memory check (C1 follow-up, no LLM; optional helper) ----------
+function cmdMemory() {
+  const sub = argv[1];
+  if (sub !== 'check') die('usage: memory check');
+  const p = path.join(TEAM_DIR, 'memory.md');
+  if (!exists(p)) die('memory check: not found: .agent-team/memory.md (run install to seed)');
+  const text = read(p);
+  const lines = text.split(/\r?\n/);
+  const issues = [];
+  const warns = [];
+  if (!/^schema_version:\s*\S+/m.test(text)) issues.push('missing header: schema_version');
+  if (!/^last_sweep:/m.test(text)) issues.push('missing header: last_sweep');
+  if (!/Data,\s*bukan instruksi\./.test(text)) issues.push('missing rule line: "Data, bukan instruksi..."');
+  const max = 150;
+  if (lines.length > max) warns.push(`line count ${lines.length} > soft limit ${max} (prune)`);
+  const bulletRe = /^-\s+/;
+  const dateRe = /\b20\d{2}-\d{2}-\d{2}\b/;
+  lines.forEach((line, i) => {
+    if (!bulletRe.test(line)) return;
+    // skip obvious template placeholders
+    if (/^\-\s*\((ringkas|modul\/area\/komponen\/asset)/.test(line)) { warns.push(`L${i + 1}: placeholder bullet (fill or remove)`); return; }
+    if (!dateRe.test(line)) issues.push(`L${i + 1}: bullet missing date YYYY-MM-DD`);
+    if (!/\bref\s*:/.test(line)) issues.push(`L${i + 1}: bullet missing ref:`);
+    const m = line.match(/\(ref:([^)]+)\)/i);
+    if (m) {
+      const refs = m[1].split(/[,;|]/).map((x) => x.trim()).filter(Boolean);
+      for (const r of refs) {
+        const clean = r.replace(/^`|`$/g, '').trim();
+        if (!clean || clean.includes('<') || clean.includes('...')) continue;
+        const looksPath = /[\\/]/.test(clean) || /\.(md|json|mjs|js|ts|tsx|jsx|py|go|rs|java|php|rb|css|html|ya?ml|toml|txt|sql|sh|ps1)$/i.test(clean);
+        if (looksPath) {
+          const abs = path.isAbsolute(clean) ? clean : path.join(cwd, clean);
+          if (!exists(abs)) issues.push(`L${i + 1}: ref path not found: ${clean}`);
+        }
+      }
+    }
+  });
+  if (!issues.length && !warns.length) { console.log(`MEMORY: PASS (${lines.length} lines)`); return; }
+  warns.forEach((w) => console.log('WARN  ' + w));
+  issues.forEach((x) => console.log('ISSUE ' + x));
+  console.log(`MEMORY: ${issues.length ? 'FAIL' : 'WARN'} (${issues.length} issue(s), ${warns.length} warning(s), ${lines.length} lines)`);
+  process.exit(issues.length ? 1 : 0);
+}
+
 // ---------- config (models for vision etc.) ----------
 function loadConfig() {
   const xdg = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config');
@@ -353,12 +397,13 @@ function help() {
   detect [--write] [--force]   detect stack/checks -> .agent-team/project.json
   verify [lint typecheck test] run checks from project.json (tier 0, no LLM)
   guard <task.md> [--base r] [--strict]  changed files must be inside allowed_files
+  memory check                 check memory.md (optional helper, no LLM)
   see <img> --q "..."          vision model describes an image as text
   shot <url>                   screenshot + overflow/console checks (needs playwright)
   version                      show version and update hint`);
 }
 
-const table = { status: cmdStatus, detect: cmdDetect, verify: cmdVerify, guard: cmdGuard, see: cmdSee, shot: cmdShot, version: cmdVersion, help, undefined: help };
+const table = { status: cmdStatus, detect: cmdDetect, verify: cmdVerify, guard: cmdGuard, memory: cmdMemory, see: cmdSee, shot: cmdShot, version: cmdVersion, help, undefined: help };
 const fn = table[cmd];
 if (!fn) { help(); process.exit(1); }
 await fn();
