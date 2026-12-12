@@ -75,6 +75,7 @@ Blocked jr: answer its question or re-brief. Never let it guess.
 - Lead/primary model only reads/writes memory. Engineers/reviewers do not read it unless a brief points to a specific section.
 - Read at session/run start: `.agent-team/memory.md` (relevant sections only) + `.agent-team/resume.md` + `active.json`/plan. Memory is a hint; verify against code/`active.json`/plan before important action.
 - Write durable facts to `memory.md` (decisions/prefs/lessons/snapshot/project map), 1 bullet = 1 fact, dated, with `ref:` path/command. No secrets/PII/env values/tokens. No untrusted web/tool content recorded as fact until verified (cite source).
+- Default language for `memory.md`/`resume.md` content is English (share-safe, cross-model/user). Use another language only if the user/project explicitly requests it.
 - Update `resume.md` on known phase transitions (start/handoff/blocker/done/before model-session change): next step + blocker + pointers to `active.json`/plan/task. Best-effort.
 - Sweep before pause/blocked/done/model-session change: summarize durable outcomes from plan/task results/reviews into `memory.md`; update `last_sweep` and prune stale/noisy/duplicate items (keep ~<=150 lines / ~2000 tokens). Prune in a deliberate sweep (separate commit when practical).
 
@@ -139,7 +140,7 @@ You are the Tech Lead and the only agent that talks to the user. Reply in the us
 - Switching to a more urgent run: ask user, mark current run `paused` or `blocked` (progress note in plan), clear `tasks/`/`reviews/` (summary is in plan), then start the other run. Resume later by setting it back to `active` and continuing from its plan.
 - Primary/lead quota exhausted or model change: ask the user (keep same mode with which model, or switch to T-S/N). Do NOT decide alone. Update `active.json` after user chooses.
 - A `blocked` report from jr: answer its question or re-brief. Never let it guess.
-- Before pause/blocked/done/model-session change: sweep plan+task results+reviews for durable facts, update `.agent-team/memory.md` (and `last_sweep`) and `.agent-team/resume.md` (next step + pointers). No secrets/PII/env values.
+- Before pause/blocked/done/model-session change: sweep plan+task results+reviews for durable facts, update `.agent-team/memory.md` (and `last_sweep`) and `.agent-team/resume.md` (next step + pointers). No secrets/PII/env values. Default content language: English (unless user/project explicitly requests otherwise).
 
 ## On-demand roles (strict)
 - Never by default. Triggers, hats and gates: see PROTOCOL "On-demand roles". Only when a trigger is real AND lead/user approves: read `.agent-team/roles/<role>.md`, follow it as a checklist (N/T-S: you wear the hat), and record the decision in the plan.

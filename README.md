@@ -60,9 +60,9 @@ node /path/to/agent-team/install.mjs --target /path/to/your-project --uninstall
 (Windows PowerShell: use `node C:\path\to\agent-team\install.mjs --target C:\path\to\your-project`.)
 
 ## Use
-1. Tell your agent: **"Read AGENT-TEAM.md and follow it."** (or paste its contents into your tool's instructions file, e.g. `AGENTS.md` / `CLAUDE.md`). Do this on a new session and after an update.
+1. Tell your agent: **"Read AGENT-TEAM.md and follow it."** (or paste its contents into your tool's instructions file, e.g. `AGENTS.md` / `CLAUDE.md`). Do this on every new session and after an update. (No auto-load; to avoid repeating it, add that line to your tool's instructions file such as `AGENTS.md`/`CLAUDE.md`.)
 2. The agent will ask your goal and which mode (**N default / T-S / T-M**) — it will not guess what to build. Answer the goal; if S/M tell it which model(s) to use.
-3. Useful CLI:
+3. Useful CLI (run as `node .agent-team/bin/team.mjs ...`; no global `team` binary):
    - `node .agent-team/bin/team.mjs detect --write` — detect stack -> `.agent-team/project.json` (review/edit)
    - `node .agent-team/bin/team.mjs verify` — run lint/typecheck/test from project.json
    - `node .agent-team/bin/team.mjs guard .agent-team/tasks/T-xx.md` — enforce allowed_files
@@ -75,7 +75,8 @@ node /path/to/agent-team/install.mjs --target /path/to/your-project --uninstall
 - `plans/YYYYMMDD-<slug>.<status>.md` — one file per run (plan + result). Status: `draft|active|paused|blocked|done|canceled`.
 - `tasks/T-xx.md` — task brief + result (active run only). `reviews/T-xx.review.md` (Team: written per task). `status` also shows `*.security.md` when present.
 - `project.json` / `config.json` — project config (config holds no secrets, env var names only).
-- `memory.md` — durable project memory (share-safe, no secrets/PII/env). `resume.md` — local resume pointer across model/session change (hint; verify against code/state).
+- `memory.md` — durable project memory (share-safe, no secrets/PII/env). `resume.md` — local resume pointer across model/session change (hint; verify against code/state). `memory.local.md` is optional local-only.
+- First-time C1 on an existing project: after install (seeds files) ask the lead to sweep/fill memory, e.g. `Index/sweep this project and fill .agent-team/memory.md using C1 format (Snapshot/Project map/Decisions/Preferences(project)/Lessons). Each bullet dated + ref:. No secrets/PII/env values. Memory = hint; verify against code/state.` Preferences in memory = stable share-safe **project** preferences only (not personal/per-session model choices).
 - Revisions update the SAME plan file (`## Revision N`). A follow-up continues the same run/mode (no re-triage to N). If a primary model hits quota, the agent asks you how to proceed (no silent switch).
 
 ## How to update

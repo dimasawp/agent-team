@@ -5,8 +5,13 @@ Catatan diskusi/keputusan penting. Ringkas.
 ## 2026-12-11 — C1 shared memory/resume (locked)
 
 ### Keputusan
-- **C1-inti (spec locked):** `.agent-team/memory.md` (share-safe, durable: snapshot/project map/decisions/prefs/lessons) + `.agent-team/resume.md` (local resume pointer) + `.agent-team/memory.local.md` (opsional local). Lead-only tulis/baca; memory = hint (verify ke code/state). No secrets/PII/env values. Soft limit ~150 baris/~2k token.
-- **Delivery:** 1 rilis, 2 commit (C1-inti lalu `team memory check` no-LLM). Guard exempt memory/resume/local.
+- **C1 core (spec locked):** `.agent-team/memory.md` (share-safe, durable: snapshot/project map/decisions/prefs/lessons) + `.agent-team/resume.md` (local resume pointer) + `.agent-team/memory.local.md` (optional local). Lead-only read/write; memory = hint (verify against code/state). No secrets/PII/env values. Default content language: English. Soft limit ~150 lines/~2k tokens.
+- **Delivery:** 1 release, 2 commits (C1 core then `team memory check` no-LLM, optional helper). Guard exempts memory/resume/local.
+
+## 2026-12-11 (C2 design mockup workflow — spec locked)
+- **C2 core (spec locked):** `.agent-team/mockups/` workspace (root `index.html` viewer + embedded manifest, `tokens.css` + `design-system.md` root single source of truth, per-scope `spec.md`/`screens/`/`refs/`/`feedback/`). uiux-designer owns design; `reference` default, `match` only on explicit user request. `approved` only on explicit user confirmation; promote to `docs/design/` optional (snapshot, no refs/feedback by default).
+- **C2 follow-up (optional, not C2 core):** deterministic/no-LLM helpers (names TBD) for index+manifest generation, Stitch split, promote snapshot, drift/status check. **Optional/not mandatory.**
+- **C2-2 backlog:** Stitch/Figma/Paper adapters (MCP/API) only if file-export flow is insufficient.
 - Spec: `docs/C1-MEMORY-SPEC.md`. C2 spec: `docs/C2-DESIGN-SPEC.md`.
 
 ## 2026-12-10 — UI/UX spec, mockup, dan kapan tambah role

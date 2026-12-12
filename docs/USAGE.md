@@ -21,6 +21,7 @@ Agent asks goal + mode (and model for S/M). It must not guess.
 - `project.json` (detect output) / `config.json` (local config; no secrets, env var names only).
 - `memory.md` — durable project memory (share-safe): snapshot/project map, decisions, prefs, lessons. Hint only; verify before action. No secrets/PII/env values.
 - `resume.md` — local session resume pointer (next step + pointers; not run source of truth). `memory.local.md` optional local personal prefs.
+- Preferences in memory = stable share-safe **project** preferences only (not personal/per-session model choices; those belong in `config.json`/`active.json` or local `memory.local.md`).
 - `manifest.json` — managed-file manifest (installer).
 
 Only one run `active` at a time. New run: confirm, clear `tasks/`+`reviews/` (summary stays in plan), then set new `active.json`. Revision/follow-up: same run+mode, edit same plan file (no re-triage to N).
@@ -50,6 +51,11 @@ Never push. Never run destructive git unless user asked.
 ## Optional helpers
 - `node .agent-team/bin/team.mjs memory check` — sanity-check `memory.md` (header/date/ref/path, line limit). Optional helper (no LLM, no auto-fix); workflow does not require it.
 
+
+## First-time C1 / memory sweep (existing project)
+- Installer seeds `memory.md` + `resume.md` (never overwrites) and does NOT auto-fill content or auto-edit `.gitignore` (project-owned).
+- After install/update, ask the lead to sweep/fill memory, e.g.: `Index/sweep this project and fill .agent-team/memory.md using C1 format (Snapshot/Project map/Decisions/Preferences(project)/Lessons). Each bullet dated + ref:. No secrets/PII/env values. Memory = hint; verify against code/state.`
+- `.gitignore` choice (project-owned): ignore all `.agent-team/` (simple) OR share-selective (`.agent-team/*` + `!.agent-team/memory.md`).
 
 ## Migration from old `.team/`
 1. Re-run install (creates `.agent-team/` managed files + seeds `active.json`).

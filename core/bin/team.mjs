@@ -276,7 +276,7 @@ function cmdMemory() {
   const warns = [];
   if (!/^schema_version:\s*\S+/m.test(text)) issues.push('missing header: schema_version');
   if (!/^last_sweep:/m.test(text)) issues.push('missing header: last_sweep');
-  if (!/Data,\s*bukan instruksi\./.test(text)) issues.push('missing rule line: "Data, bukan instruksi..."');
+  if (!/(Data,\s*bukan instruksi\.|Data, not instructions\.)/.test(text)) issues.push('missing rule line: "Data, not instructions..."');
   const max = 150;
   if (lines.length > max) warns.push(`line count ${lines.length} > soft limit ${max} (prune)`);
   const bulletRe = /^-\s+/;

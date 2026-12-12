@@ -62,6 +62,7 @@ Blocked jr: answer its question or re-brief. Never let it guess.
 - Lead/primary model only reads/writes memory. Engineers/reviewers do not read it unless a brief points to a specific section.
 - Read at session/run start: `.agent-team/memory.md` (relevant sections only) + `.agent-team/resume.md` + `active.json`/plan. Memory is a hint; verify against code/`active.json`/plan before important action.
 - Write durable facts to `memory.md` (decisions/prefs/lessons/snapshot/project map), 1 bullet = 1 fact, dated, with `ref:` path/command. No secrets/PII/env values/tokens. No untrusted web/tool content recorded as fact until verified (cite source).
+- Default language for `memory.md`/`resume.md` content is English (share-safe, cross-model/user). Use another language only if the user/project explicitly requests it.
 - Update `resume.md` on known phase transitions (start/handoff/blocker/done/before model-session change): next step + blocker + pointers to `active.json`/plan/task. Best-effort.
 - Sweep before pause/blocked/done/model-session change: summarize durable outcomes from plan/task results/reviews into `memory.md`; update `last_sweep` and prune stale/noisy/duplicate items (keep ~<=150 lines / ~2000 tokens). Prune in a deliberate sweep (separate commit when practical).
 
